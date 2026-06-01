@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="ZVRNCE-HUB – Jasa Joki Tugas & Layanan Akademik Terpercaya. Makalah, Laporan, PPT, Website, UI/UX. Aman, Cepat, Berkualitas." />
-  <meta name="keywords" content="jasa joki tugas, layanan akademik, makalah, laporan, PPT, website, UI UX, ZVRNCE-HUB" />
-  <title>ZVRNCE-HUB | Solusi Tugas, Hasil Berkualitas</title>
+  <title>ZVRNCE-HUB – Solusi Tugas, Hasil Berkualitas</title>
+  <meta name="description" content="Layanan akademik terpercaya untuk makalah, laporan, PPT, website, UI/UX, dan kebutuhan akademik lainnya. Aman, cepat, dan profesional." />
+  <meta name="keywords" content="jasa makalah, jasa laporan, jasa PPT, jasa website, jasa UI UX, layanan akademik, ZVRNCE-HUB" />
+  <meta property="og:title" content="ZVRNCE-HUB – Solusi Tugas, Hasil Berkualitas" />
+  <meta property="og:description" content="Layanan akademik terpercaya. Aman, Cepat, dan Terpercaya." />
+  <meta property="og:type" content="website" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -14,1186 +17,1283 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
 
-  <!-- Google Fonts -->
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <!-- Google Fonts: Sora + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet" />
-
-  <!-- Lucide Icons -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            navy: '#0B2E6D',
-            royal: '#1F6FEB',
-            cyan: '#35D6FF',
+            navy:  { DEFAULT: '#0B2E6D', light: '#0d3580', dark: '#071e47' },
+            royal: { DEFAULT: '#1F6FEB', light: '#3b84f0', dark: '#1558c7' },
+            cyan:  { DEFAULT: '#35D6FF', light: '#5ee0ff', dark: '#00c4ef' },
           },
           fontFamily: {
-            display: ['Syne', 'sans-serif'],
-            body: ['DM Sans', 'sans-serif'],
+            sora:    ['Sora', 'sans-serif'],
+            jakarta: ['Plus Jakarta Sans', 'sans-serif'],
           },
-        }
-      }
-    }
+        },
+      },
+    };
   </script>
 
   <style>
     :root {
-      --navy: #0B2E6D;
-      --navy-deep: #071C45;
+      --navy:  #0B2E6D;
       --royal: #1F6FEB;
-      --cyan: #35D6FF;
+      --cyan:  #35D6FF;
       --white: #FFFFFF;
-      --glass: rgba(255,255,255,0.07);
-      --glass-border: rgba(53,214,255,0.2);
     }
 
-    * { box-sizing: border-box; scroll-behavior: smooth; }
+    * { scroll-behavior: smooth; box-sizing: border-box; }
 
     body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--navy-deep);
-      color: var(--white);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #fff;
+      color: #1a1a2e;
       overflow-x: hidden;
     }
 
-    h1, h2, h3, h4, h5 { font-family: 'Syne', sans-serif; }
+    /* ── Scroll Progress Bar ───────────────────────── */
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px; z-index: 9999;
+      background: linear-gradient(90deg, var(--royal), var(--cyan));
+      width: 0%; transition: width .1s linear;
+    }
 
-    /* ─── CIRCUIT BACKGROUND ─── */
+    /* ── Circuit Pattern SVG bg ────────────────────── */
     .circuit-bg {
-      position: relative;
-      overflow: hidden;
-    }
-    .circuit-bg::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(circle at 20% 50%, rgba(31,111,235,0.15) 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, rgba(53,214,255,0.12) 0%, transparent 40%),
-        radial-gradient(circle at 60% 80%, rgba(11,46,109,0.3) 0%, transparent 50%);
-      pointer-events: none;
-      z-index: 0;
-    }
-    .circuit-bg::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='rgba(53,214,255,0.06)' stroke-width='1'%3E%3Cpath d='M0 40 h30 v-30 h10'/%3E%3Cpath d='M80 40 h-30 v30 h-10'/%3E%3Ccircle cx='40' cy='10' r='3' fill='rgba(53,214,255,0.08)'/%3E%3Ccircle cx='40' cy='70' r='3' fill='rgba(53,214,255,0.08)'/%3E%3Ccircle cx='10' cy='40' r='3' fill='rgba(53,214,255,0.08)'/%3E%3Ccircle cx='70' cy='40' r='3' fill='rgba(53,214,255,0.08)'/%3E%3Cpath d='M40 0 v10 M40 70 v10 M0 40 h10 M70 40 h10'/%3E%3C/g%3E%3C/svg%3E");
-      opacity: 0.5;
-      pointer-events: none;
-      z-index: 0;
+      background-color: #fff;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='none'/%3E%3Ccircle cx='10' cy='10' r='1.5' fill='%231F6FEB' opacity='.10'/%3E%3Ccircle cx='50' cy='10' r='1.5' fill='%231F6FEB' opacity='.10'/%3E%3Ccircle cx='90' cy='10' r='1.5' fill='%231F6FEB' opacity='.10'/%3E%3Ccircle cx='10' cy='50' r='1.5' fill='%231F6FEB' opacity='.10'/%3E%3Ccircle cx='50' cy='50' r='2' fill='%2335D6FF' opacity='.12'/%3E%3Ccircle cx='90' cy='50' r='1.5' fill='%231F6FEB' opacity='.10'/%3E%3Ccircle cx='10' cy='90' r='1.5' fill='%231F6FEB' opacity='.10'/%3E%3Ccircle cx='50' cy='90' r='1.5' fill='%231F6FEB' opacity='.10'/%3E%3Ccircle cx='90' cy='90' r='1.5' fill='%231F6FEB' opacity='.10'/%3E%3Cline x1='10' y1='10' x2='50' y2='10' stroke='%231F6FEB' stroke-width='.5' opacity='.08'/%3E%3Cline x1='50' y1='10' x2='90' y2='10' stroke='%231F6FEB' stroke-width='.5' opacity='.08'/%3E%3Cline x1='10' y1='50' x2='50' y2='50' stroke='%231F6FEB' stroke-width='.5' opacity='.08'/%3E%3Cline x1='50' y1='50' x2='90' y2='50' stroke='%231F6FEB' stroke-width='.5' opacity='.08'/%3E%3Cline x1='10' y1='90' x2='50' y2='90' stroke='%231F6FEB' stroke-width='.5' opacity='.08'/%3E%3Cline x1='50' y1='90' x2='90' y2='90' stroke='%231F6FEB' stroke-width='.5' opacity='.08'/%3E%3Cline x1='10' y1='10' x2='10' y2='50' stroke='%231F6FEB' stroke-width='.5' opacity='.08'/%3E%3Cline x1='10' y1='50' x2='10' y2='90' stroke='%231F6FEB' stroke-width='.5' opacity='.08'/%3E%3Cline x1='50' y1='10' x2='50' y2='50' stroke='%231F6FEB' stroke-width='.5' opacity='.08'/%3E%3Cline x1='50' y1='50' x2='50' y2='90' stroke='%231F6FEB' stroke-width='.5' opacity='.08'/%3E%3Cline x1='90' y1='10' x2='90' y2='50' stroke='%231F6FEB' stroke-width='.5' opacity='.08'/%3E%3Cline x1='90' y1='50' x2='90' y2='90' stroke='%231F6FEB' stroke-width='.5' opacity='.08'/%3E%3C/svg%3E");
     }
 
-    /* ─── GLASS CARD ─── */
-    .glass-card {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(53,214,255,0.15);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-radius: 20px;
-      transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+    /* ── Navbar ────────────────────────────────────── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      transition: all .3s ease;
     }
-    .glass-card:hover {
-      background: rgba(31,111,235,0.12);
-      border-color: rgba(53,214,255,0.45);
-      transform: translateY(-6px);
-      box-shadow: 0 20px 60px rgba(53,214,255,0.15), 0 0 30px rgba(31,111,235,0.2);
+    #navbar.scrolled {
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 2px 24px rgba(31,111,235,.08);
     }
 
-    /* ─── GLOW TEXT ─── */
-    .glow-text {
-      text-shadow: 0 0 40px rgba(53,214,255,0.5), 0 0 80px rgba(31,111,235,0.3);
+    /* ── Logo text ─────────────────────────────────── */
+    .logo-text {
+      font-family: 'Sora', sans-serif;
+      font-weight: 800;
+      letter-spacing: -.5px;
     }
-    .glow-text-royal {
-      text-shadow: 0 0 30px rgba(31,111,235,0.6);
-    }
+    .logo-text span { color: var(--cyan); }
 
-    /* ─── GRADIENT TEXT ─── */
-    .gradient-text {
-      background: linear-gradient(135deg, #35D6FF 0%, #1F6FEB 50%, #35D6FF 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      background-size: 200% auto;
-      animation: shimmer 3s linear infinite;
-    }
-    @keyframes shimmer {
-      0% { background-position: 0% center; }
-      100% { background-position: 200% center; }
-    }
-
-    /* ─── BUTTONS ─── */
+    /* ── Gradient buttons ──────────────────────────── */
     .btn-primary {
-      background: linear-gradient(135deg, #1F6FEB, #35D6FF);
+      background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 100%);
+      color: #fff;
       border: none;
-      border-radius: 50px;
-      color: white;
-      font-family: 'Syne', sans-serif;
-      font-weight: 600;
-      padding: 14px 32px;
-      cursor: pointer;
-      transition: all 0.3s ease;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 4px 20px rgba(31,111,235,0.4);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      transition: transform .2s, box-shadow .2s;
     }
-    .btn-primary::before {
+    .btn-primary::after {
       content: '';
-      position: absolute;
-      top: 0; left: -100%; width: 100%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-      transition: left 0.5s ease;
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--royal), var(--cyan));
+      opacity: 0; transition: opacity .3s;
     }
-    .btn-primary:hover::before { left: 100%; }
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 30px rgba(31,111,235,0.6), 0 0 20px rgba(53,214,255,0.3);
-    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(31,111,235,.35); }
+    .btn-primary:hover::after { opacity: 1; }
+    .btn-primary span { position: relative; z-index: 1; }
 
     .btn-outline {
+      border: 2px solid var(--royal);
+      color: var(--royal);
       background: transparent;
-      border: 2px solid rgba(53,214,255,0.5);
-      border-radius: 50px;
-      color: var(--cyan);
-      font-family: 'Syne', sans-serif;
-      font-weight: 600;
-      padding: 12px 32px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      backdrop-filter: blur(8px);
+      transition: all .25s;
     }
     .btn-outline:hover {
-      background: rgba(53,214,255,0.1);
-      border-color: var(--cyan);
-      box-shadow: 0 0 20px rgba(53,214,255,0.3);
+      background: var(--royal);
+      color: #fff;
       transform: translateY(-2px);
-      color: white;
+      box-shadow: 0 8px 24px rgba(31,111,235,.25);
     }
 
-    /* ─── NAVBAR ─── */
-    .navbar {
-      background: rgba(7,28,69,0.85);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(53,214,255,0.1);
-    }
-
-    /* ─── HERO ─── */
-    .hero-section {
-      min-height: 100vh;
-      background: linear-gradient(165deg, #071C45 0%, #0B2E6D 40%, #071C45 100%);
-    }
-
-    /* ─── HERO ORBS ─── */
-    .orb {
-      position: absolute;
+    /* ── Hero blobs ─────────────────────────────────── */
+    .blob {
       border-radius: 50%;
-      filter: blur(80px);
-      animation: float 8s ease-in-out infinite;
+      filter: blur(70px);
+      position: absolute;
       pointer-events: none;
+      animation: floatBlob 8s ease-in-out infinite;
     }
-    .orb-1 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(31,111,235,0.25) 0%, transparent 70%); top: -100px; right: -100px; animation-delay: 0s; }
-    .orb-2 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(53,214,255,0.15) 0%, transparent 70%); bottom: -50px; left: -50px; animation-delay: 3s; }
-    .orb-3 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(11,46,109,0.4) 0%, transparent 70%); top: 50%; left: 50%; animation-delay: 5s; }
-    @keyframes float {
-      0%, 100% { transform: translateY(0) scale(1); }
-      33% { transform: translateY(-30px) scale(1.05); }
-      66% { transform: translateY(15px) scale(0.95); }
+    @keyframes floatBlob {
+      0%,100% { transform: translateY(0) scale(1); }
+      50%      { transform: translateY(-28px) scale(1.05); }
     }
 
-    /* ─── LOGO GLOW RING ─── */
-    .logo-ring {
-      position: relative;
-      display: inline-block;
+    /* ── Hero illustration ──────────────────────────── */
+    .hero-card {
+      background: rgba(255,255,255,.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(31,111,235,.15);
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(11,46,109,.08);
+      transition: transform .3s;
     }
-    .logo-ring::after {
-      content: '';
-      position: absolute;
-      inset: -8px;
-      border-radius: 50%;
-      background: conic-gradient(from 0deg, transparent 0%, rgba(53,214,255,0.5) 25%, transparent 50%, rgba(31,111,235,0.5) 75%, transparent 100%);
-      animation: spin 4s linear infinite;
-      filter: blur(4px);
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
+    .hero-card:hover { transform: translateY(-4px); }
 
-    /* ─── SCROLL INDICATOR ─── */
-    .scroll-indicator {
-      width: 28px; height: 48px;
-      border: 2px solid rgba(53,214,255,0.4);
+    .float-icon {
+      animation: floatIcon 4s ease-in-out infinite;
+    }
+    @keyframes floatIcon {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-12px); }
+    }
+
+    /* ── Feature cards ──────────────────────────────── */
+    .feature-card {
+      background: #fff;
+      border: 1px solid rgba(31,111,235,.1);
       border-radius: 20px;
-      position: relative;
-      display: inline-block;
-    }
-    .scroll-indicator::after {
-      content: '';
-      position: absolute;
-      top: 8px; left: 50%; transform: translateX(-50%);
-      width: 4px; height: 8px;
-      background: var(--cyan);
-      border-radius: 2px;
-      animation: scroll-dot 2s ease-in-out infinite;
-    }
-    @keyframes scroll-dot {
-      0% { top: 8px; opacity: 1; }
-      100% { top: 26px; opacity: 0; }
-    }
-
-    /* ─── SERVICE CARDS ─── */
-    .service-card {
-      background: linear-gradient(145deg, rgba(11,46,109,0.6), rgba(7,28,69,0.8));
-      border: 1px solid rgba(53,214,255,0.15);
-      border-radius: 24px;
-      padding: 36px 28px;
-      transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+      box-shadow: 0 4px 20px rgba(11,46,109,.06);
+      transition: all .3s;
       position: relative;
       overflow: hidden;
     }
-    .service-card::before {
+    .feature-card::before {
       content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0; height: 2px;
-      background: linear-gradient(90deg, transparent, var(--cyan), var(--royal), transparent);
-      opacity: 0;
-      transition: opacity 0.3s ease;
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(53,214,255,.06) 0%, rgba(31,111,235,.06) 100%);
+      opacity: 0; transition: opacity .3s;
+    }
+    .feature-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(31,111,235,.15), 0 0 0 2px rgba(53,214,255,.3); }
+    .feature-card:hover::before { opacity: 1; }
+
+    .feature-icon-wrap {
+      width: 56px; height: 56px; border-radius: 16px;
+      background: linear-gradient(135deg, rgba(31,111,235,.1), rgba(53,214,255,.15));
+      display: flex; align-items: center; justify-content: center;
+      transition: all .3s;
+    }
+    .feature-card:hover .feature-icon-wrap {
+      background: linear-gradient(135deg, var(--royal), var(--cyan));
+      box-shadow: 0 4px 20px rgba(53,214,255,.4);
+    }
+    .feature-card:hover .feature-icon-wrap svg { color: #fff !important; }
+
+    /* ── Service cards ──────────────────────────────── */
+    .service-card {
+      background: #fff;
+      border: 1px solid rgba(31,111,235,.12);
+      border-radius: 24px;
+      box-shadow: 0 4px 24px rgba(11,46,109,.07);
+      transition: all .35s cubic-bezier(.34,1.56,.64,1);
+      position: relative;
+      overflow: hidden;
     }
     .service-card::after {
       content: '';
-      position: absolute;
-      bottom: 0; right: 0;
-      width: 150px; height: 150px;
-      background: radial-gradient(circle, rgba(31,111,235,0.15) 0%, transparent 70%);
-      pointer-events: none;
-      transition: all 0.4s ease;
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--royal), var(--cyan));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .35s;
     }
-    .service-card:hover {
-      transform: translateY(-8px) scale(1.02);
-      border-color: rgba(53,214,255,0.4);
-      box-shadow: 0 30px 80px rgba(31,111,235,0.2), 0 0 40px rgba(53,214,255,0.1);
-    }
-    .service-card:hover::before { opacity: 1; }
-    .service-card:hover::after {
-      width: 250px; height: 250px;
-      background: radial-gradient(circle, rgba(53,214,255,0.12) 0%, transparent 70%);
-    }
+    .service-card:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(31,111,235,.18); }
+    .service-card:hover::after { transform: scaleX(1); }
 
-    /* ─── ICON CIRCLE ─── */
-    .icon-circle {
-      width: 52px; height: 52px;
-      background: linear-gradient(135deg, var(--royal), var(--navy));
-      border-radius: 50%;
+    .service-icon-circle {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--navy);
       display: flex; align-items: center; justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 4px 15px rgba(31,111,235,0.4);
     }
 
-    /* ─── STAT CARDS ─── */
+    /* ── Stats ──────────────────────────────────────── */
     .stat-card {
-      background: linear-gradient(145deg, rgba(31,111,235,0.15), rgba(11,46,109,0.4));
-      border: 1px solid rgba(53,214,255,0.2);
+      background: linear-gradient(135deg, var(--navy) 0%, #163d8a 100%);
       border-radius: 20px;
-      padding: 32px 24px;
-      text-align: center;
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
+      position: relative; overflow: hidden;
+      transition: transform .3s;
     }
     .stat-card::before {
       content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 50% 0%, rgba(53,214,255,0.1) 0%, transparent 60%);
+      position: absolute; top: -30%; right: -20%;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(53,214,255,.15), transparent 70%);
     }
-    .stat-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(53,214,255,0.5);
-      box-shadow: 0 20px 50px rgba(53,214,255,0.15);
+    .stat-card:hover { transform: translateY(-4px); }
+
+    /* ── Testimonial ────────────────────────────────── */
+    .testimonial-card {
+      background: #fff;
+      border: 1px solid rgba(31,111,235,.1);
+      border-radius: 24px;
+      box-shadow: 0 4px 20px rgba(11,46,109,.07);
     }
-    .stat-number {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(2.5rem, 6vw, 4rem);
-      font-weight: 800;
-      background: linear-gradient(135deg, #35D6FF, #1F6FEB);
+    .avatar-ring {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy), var(--royal));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Sora', sans-serif;
+      font-weight: 700; color: #fff; font-size: 1.1rem;
+    }
+
+    /* ── FAQ ────────────────────────────────────────── */
+    .faq-item { border-radius: 16px; border: 1px solid rgba(31,111,235,.1); background: #fff; overflow: hidden; }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height .4s ease, padding .3s ease; }
+    .faq-answer.open { max-height: 200px; }
+    .faq-icon { transition: transform .3s; }
+    .faq-icon.rotated { transform: rotate(45deg); }
+
+    /* ── CTA section ────────────────────────────────── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--navy) 0%, #163d8a 50%, #0f3370 100%);
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='10' cy='10' r='1' fill='%2335D6FF' opacity='.12'/%3E%3Ccircle cx='40' cy='10' r='1' fill='%2335D6FF' opacity='.12'/%3E%3Ccircle cx='70' cy='10' r='1' fill='%2335D6FF' opacity='.12'/%3E%3Ccircle cx='10' cy='40' r='1' fill='%2335D6FF' opacity='.12'/%3E%3Ccircle cx='40' cy='40' r='1.5' fill='%2335D6FF' opacity='.15'/%3E%3Ccircle cx='70' cy='40' r='1' fill='%2335D6FF' opacity='.12'/%3E%3C/svg%3E");
+    }
+
+    /* ── Floating WA ────────────────────────────────── */
+    #wa-float {
+      position: fixed; bottom: 28px; right: 24px; z-index: 999;
+      width: 60px; height: 60px; border-radius: 50%;
+      background: #25D366;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,.45);
+      cursor: pointer; transition: transform .25s;
+    }
+    #wa-float:hover { transform: scale(1.12); }
+    #wa-float::before {
+      content: '';
+      position: absolute; inset: -6px; border-radius: 50%;
+      background: rgba(37,211,102,.3);
+      animation: pulse 2s ease-out infinite;
+    }
+    @keyframes pulse {
+      0%   { opacity: 1; transform: scale(1); }
+      70%  { opacity: 0; transform: scale(1.5); }
+      100% { opacity: 0; transform: scale(1.5); }
+    }
+
+    /* ── Back to top ─────────────────────────────────── */
+    #back-top {
+      position: fixed; bottom: 28px; left: 24px; z-index: 999;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy), var(--royal));
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px rgba(31,111,235,.35);
+      cursor: pointer; transition: all .3s;
+      opacity: 0; pointer-events: none;
+    }
+    #back-top.visible { opacity: 1; pointer-events: all; }
+    #back-top:hover { transform: translateY(-3px); }
+
+    /* ── Navbar mobile menu ──────────────────────────── */
+    #mobile-menu {
+      background: rgba(255,255,255,.97);
+      backdrop-filter: blur(16px);
+      display: none;
+    }
+    #mobile-menu.open { display: block; }
+
+    /* ── Section divider ─────────────────────────────── */
+    .wave-divider { overflow: hidden; line-height: 0; }
+
+    /* ── Gradient headline ───────────────────────────── */
+    .gradient-text {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 60%, var(--cyan) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      line-height: 1;
     }
 
-    /* ─── TESTIMONIAL ─── */
-    .testimonial-card {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(53,214,255,0.12);
-      border-radius: 20px;
-      padding: 32px;
-      transition: all 0.35s ease;
-      display: none;
-    }
-    .testimonial-card.active { display: block; }
-    .stars { color: #FFD700; font-size: 1.1rem; letter-spacing: 2px; }
-    .slider-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(53,214,255,0.3); cursor: pointer; transition: all 0.3s ease; }
-    .slider-dot.active { width: 24px; border-radius: 4px; background: var(--cyan); }
-
-    /* ─── FAQ ─── */
-    .faq-item {
-      border: 1px solid rgba(53,214,255,0.12);
-      border-radius: 16px;
-      overflow: hidden;
-      background: rgba(255,255,255,0.03);
-      transition: all 0.3s ease;
-    }
-    .faq-item:hover { border-color: rgba(53,214,255,0.3); }
-    .faq-item.open { border-color: rgba(53,214,255,0.35); background: rgba(31,111,235,0.08); }
-    .faq-question {
-      padding: 20px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      font-family: 'Syne', sans-serif;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-    .faq-icon {
-      width: 28px; height: 28px; flex-shrink: 0;
-      border: 1px solid rgba(53,214,255,0.35);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1rem;
-      color: var(--cyan);
-      transition: all 0.3s ease;
-    }
-    .faq-item.open .faq-icon { transform: rotate(45deg); background: rgba(53,214,255,0.15); }
-    .faq-answer {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.4s ease, padding 0.3s ease;
-    }
-    .faq-answer-inner { padding: 0 24px 20px; color: rgba(255,255,255,0.7); font-size: 0.9rem; line-height: 1.7; }
-    .faq-item.open .faq-answer { max-height: 200px; }
-
-    /* ─── KEUNGGULAN CARDS ─── */
-    .feature-card {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(53,214,255,0.1);
-      border-radius: 18px;
-      padding: 28px 24px;
-      transition: all 0.35s ease;
-      text-align: center;
-    }
-    .feature-card:hover {
-      background: rgba(31,111,235,0.1);
-      border-color: rgba(53,214,255,0.35);
-      transform: translateY(-5px);
-      box-shadow: 0 15px 40px rgba(53,214,255,0.1);
-    }
-    .feature-icon {
-      font-size: 2.4rem;
-      display: block;
-      margin-bottom: 16px;
-      filter: drop-shadow(0 0 12px rgba(53,214,255,0.4));
+    /* ── Badge pill ──────────────────────────────────── */
+    .badge-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(31,111,235,.08);
+      border: 1px solid rgba(31,111,235,.18);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: .78rem; font-weight: 600;
+      color: var(--royal);
+      letter-spacing: .3px;
     }
 
-    /* ─── FLOATING WA BUTTON ─── */
-    .wa-float {
-      position: fixed;
-      bottom: 28px; right: 28px;
-      z-index: 9999;
-      width: 60px; height: 60px;
-      background: linear-gradient(135deg, #25D366, #128C7E);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 6px 30px rgba(37,211,102,0.5);
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.3s ease;
+    /* ── Slider ──────────────────────────────────────── */
+    .slide { display: none; }
+    .slide.active { display: block; }
+
+    /* ── Glow on bg section ──────────────────────────── */
+    .section-blue {
+      background: linear-gradient(180deg, #f0f6ff 0%, #e6f0ff 100%);
+      position: relative;
     }
-    .wa-float:hover {
-      transform: scale(1.1);
-      box-shadow: 0 8px 40px rgba(37,211,102,0.7);
+
+    /* ── Nav link hover ──────────────────────────────── */
+    .nav-link {
+      position: relative; font-weight: 500;
+      color: #374151;
+      transition: color .2s;
     }
-    .wa-float::before {
+    .nav-link::after {
       content: '';
-      position: absolute;
-      inset: -4px;
-      border-radius: 50%;
-      background: rgba(37,211,102,0.3);
-      animation: pulse-wa 2s ease-out infinite;
+      position: absolute; bottom: -2px; left: 0; width: 0; height: 2px;
+      background: linear-gradient(90deg, var(--royal), var(--cyan));
+      transition: width .25s;
     }
-    .wa-float::after {
-      content: '';
-      position: absolute;
-      inset: -8px;
-      border-radius: 50%;
-      background: rgba(37,211,102,0.15);
-      animation: pulse-wa 2s ease-out infinite 0.4s;
+    .nav-link:hover { color: var(--royal); }
+    .nav-link:hover::after { width: 100%; }
+
+    /* ── Service icon labels ─────────────────────────── */
+    .svc-tag {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 12px; border-radius: 10px;
+      background: rgba(31,111,235,.05);
+      border: 1px solid rgba(31,111,235,.08);
+      font-size: .85rem; font-weight: 500;
+      color: #374151;
+      transition: background .2s, border-color .2s;
     }
-    @keyframes pulse-wa {
-      0% { transform: scale(1); opacity: 0.8; }
-      100% { transform: scale(1.8); opacity: 0; }
+    .svc-tag:hover { background: rgba(31,111,235,.1); border-color: rgba(31,111,235,.2); }
+
+    @media (max-width: 640px) {
+      .hero-illustration { display: none; }
     }
-
-    /* ─── SECTION LABEL ─── */
-    .section-label {
-      display: inline-block;
-      background: rgba(53,214,255,0.1);
-      border: 1px solid rgba(53,214,255,0.3);
-      border-radius: 50px;
-      padding: 6px 18px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--cyan);
-      font-family: 'Syne', sans-serif;
-    }
-
-    /* ─── DIVIDER ─── */
-    .glow-divider {
-      width: 60px; height: 3px;
-      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
-      margin: 0 auto;
-      border-radius: 2px;
-    }
-
-    /* ─── FOOTER ─── */
-    .footer-bg {
-      background: linear-gradient(180deg, transparent, rgba(7,28,69,0.95));
-      border-top: 1px solid rgba(53,214,255,0.1);
-    }
-
-    /* ─── RESPONSIVE NAV ─── */
-    #mobile-menu { transition: all 0.3s ease; }
-
-    /* ─── CTA SECTION ─── */
-    .cta-section {
-      background: linear-gradient(135deg, rgba(31,111,235,0.2), rgba(53,214,255,0.08));
-      border: 1px solid rgba(53,214,255,0.2);
-      border-radius: 28px;
-    }
-
-    /* ─── SCROLLBAR ─── */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: var(--navy-deep); }
-    ::-webkit-scrollbar-thumb { background: linear-gradient(var(--royal), var(--cyan)); border-radius: 3px; }
-
-    /* ─── SECTION TITLES ─── */
-    .section-title { font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1.2; }
-
-    /* Loading animation for counter */
-    @keyframes countUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .counted { animation: countUp 0.6s ease forwards; }
   </style>
 </head>
-
 <body class="circuit-bg">
 
-  <!-- ═══════════════════════════════════════════════════
-       NAVBAR
-  ═══════════════════════════════════════════════════ -->
-  <nav class="navbar fixed top-0 left-0 right-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-      <!-- Logo Text -->
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-royal to-cyan flex items-center justify-center text-xs font-bold text-white shadow-lg" style="box-shadow:0 0 16px rgba(53,214,255,0.4)">ZH</div>
-        <span class="font-display font-800 text-lg tracking-tight">
-          <span class="text-white">ZVRNCE</span><span class="gradient-text">-HUB</span>
-        </span>
+<!-- ════════════════════ SCROLL PROGRESS ════════════════════ -->
+<div id="scroll-progress"></div>
+
+<!-- ════════════════════ NAVBAR ════════════════════ -->
+<nav id="navbar" class="py-4 px-4 md:px-0">
+  <div class="max-w-6xl mx-auto flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="#" class="logo-text text-xl text-navy flex items-center gap-2">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-navy to-royal flex items-center justify-center shadow-md">
+        <span class="text-white text-sm font-black" style="font-family:'Sora',sans-serif;">Z</span>
       </div>
+      ZVRNCE<span>-HUB</span>
+    </a>
 
-      <!-- Desktop Menu -->
-      <div class="hidden md:flex items-center gap-8 text-sm font-medium">
-        <a href="#layanan" class="text-white/70 hover:text-cyan transition-colors duration-200">Layanan</a>
-        <a href="#keunggulan" class="text-white/70 hover:text-cyan transition-colors duration-200">Keunggulan</a>
-        <a href="#testimoni" class="text-white/70 hover:text-cyan transition-colors duration-200">Testimoni</a>
-        <a href="#faq" class="text-white/70 hover:text-cyan transition-colors duration-200">FAQ</a>
-      </div>
-
-      <!-- Desktop CTA -->
-      <a href="https://wa.me/6285143387013?text=Halo%20ZVRNCE-HUB%20%F0%9F%91%8B%0A%0ASaya%20tertarik%20menggunakan%20layanan%20berikut:%0A%0A%E2%96%A1%20Makalah%20/%20Artikel%0A%E2%96%A1%20Laporan%0A%E2%96%A1%20PPT%20Presentasi%0A%E2%96%A1%20PPT%20Interactive%0A%E2%96%A1%20Website%0A%E2%96%A1%20UI/UX%20Design%0A%E2%96%A1%20Lainnya%0A%0AMohon%20informasi%20harga%20dan%20estimasi%20pengerjaannya." target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex btn-primary text-sm py-2.5 px-5">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-        WhatsApp
-      </a>
-
-      <!-- Mobile Menu Toggle -->
-      <button id="menu-btn" class="md:hidden text-white/80 hover:text-cyan transition-colors" onclick="toggleMenu()">
-        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
+    <!-- Desktop Nav -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#features" class="nav-link text-sm">Keunggulan</a>
+      <a href="#services" class="nav-link text-sm">Layanan</a>
+      <a href="#stats" class="nav-link text-sm">Statistik</a>
+      <a href="#testimonials" class="nav-link text-sm">Testimoni</a>
+      <a href="#faq" class="nav-link text-sm">FAQ</a>
+      <a href="https://wa.me/6285143387013?text=Halo%20ZVRNCE-HUB%20%F0%9F%91%8B%0A%0ASaya%20tertarik%20menggunakan%20layanan%20berikut:%0A%0A%E2%96%A1%20Makalah%20/%20Artikel%0A%E2%96%A1%20Laporan%0A%E2%96%A1%20PPT%20Presentasi%0A%E2%96%A1%20PPT%20Interactive%0A%E2%96%A1%20Website%0A%E2%96%A1%20UI/UX%20Design%0A%E2%96%A1%20Lainnya%0A%0AMohon%20informasi%20harga%20dan%20estimasi%20pengerjaannya."
+         target="_blank" rel="noopener noreferrer"
+         class="btn-primary px-5 py-2.5 rounded-xl text-sm font-semibold"><span>Hubungi Kami</span></a>
     </div>
 
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="md:hidden hidden border-t border-white/10 px-4 pb-4 pt-2">
-      <a href="#layanan" class="block py-2.5 text-white/70 hover:text-cyan text-sm" onclick="toggleMenu()">Layanan</a>
-      <a href="#keunggulan" class="block py-2.5 text-white/70 hover:text-cyan text-sm" onclick="toggleMenu()">Keunggulan</a>
-      <a href="#testimoni" class="block py-2.5 text-white/70 hover:text-cyan text-sm" onclick="toggleMenu()">Testimoni</a>
-      <a href="#faq" class="block py-2.5 text-white/70 hover:text-cyan text-sm" onclick="toggleMenu()">FAQ</a>
-      <a href="https://wa.me/6285143387013?text=Halo%20ZVRNCE-HUB%20%F0%9F%91%8B%0A%0ASaya%20tertarik%20menggunakan%20layanan%20berikut:%0A%0A%E2%96%A1%20Makalah%20/%20Artikel%0A%E2%96%A1%20Laporan%0A%E2%96%A1%20PPT%20Presentasi%0A%E2%96%A1%20PPT%20Interactive%0A%E2%96%A1%20Website%0A%E2%96%A1%20UI/UX%20Design%0A%E2%96%A1%20Lainnya%0A%0AMohon%20informasi%20harga%20dan%20estimasi%20pengerjaannya." target="_blank" rel="noopener noreferrer" class="btn-primary mt-3 w-full justify-center text-sm">
-        Chat WhatsApp
-      </a>
+    <!-- Mobile burger -->
+    <button id="burger" class="md:hidden p-2 rounded-lg hover:bg-blue-50 transition" aria-label="Menu">
+      <i data-lucide="menu" class="w-6 h-6 text-navy"></i>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="md:hidden mt-2 mx-4 rounded-2xl shadow-xl border border-blue-100">
+    <div class="flex flex-col gap-1 p-4">
+      <a href="#features" class="mobile-link px-4 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-blue-50 hover:text-royal transition">Keunggulan</a>
+      <a href="#services" class="mobile-link px-4 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-blue-50 hover:text-royal transition">Layanan</a>
+      <a href="#stats"    class="mobile-link px-4 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-blue-50 hover:text-royal transition">Statistik</a>
+      <a href="#testimonials" class="mobile-link px-4 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-blue-50 hover:text-royal transition">Testimoni</a>
+      <a href="#faq"      class="mobile-link px-4 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-blue-50 hover:text-royal transition">FAQ</a>
+      <a href="https://wa.me/6285143387013?text=Halo%20ZVRNCE-HUB%20%F0%9F%91%8B%0A%0ASaya%20tertarik%20menggunakan%20layanan%20berikut:%0A%0A%E2%96%A1%20Makalah%20/%20Artikel%0A%E2%96%A1%20Laporan%0A%E2%96%A1%20PPT%20Presentasi%0A%E2%96%A1%20PPT%20Interactive%0A%E2%96%A1%20Website%0A%E2%96%A1%20UI/UX%20Design%0A%E2%96%A1%20Lainnya%0A%0AMohon%20informasi%20harga%20dan%20estimasi%20pengerjaannya."
+         target="_blank" rel="noopener noreferrer"
+         class="mt-2 btn-primary px-4 py-3 rounded-xl text-sm font-semibold text-center"><span>Hubungi Kami</span></a>
     </div>
-  </nav>
+  </div>
+</nav>
 
+<!-- ════════════════════ HERO ════════════════════ -->
+<section id="hero" class="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden circuit-bg">
 
-  <!-- ═══════════════════════════════════════════════════
-       SECTION 1 — HERO
-  ═══════════════════════════════════════════════════ -->
-  <section class="hero-section relative flex items-center pt-20" id="beranda">
-    <!-- Orbs -->
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
+  <!-- Background blobs -->
+  <div class="blob w-96 h-96 opacity-20" style="background:var(--royal);top:-80px;left:-120px;animation-delay:0s;"></div>
+  <div class="blob w-80 h-80 opacity-15" style="background:var(--cyan);top:40px;right:-60px;animation-delay:2s;"></div>
+  <div class="blob w-64 h-64 opacity-10" style="background:var(--navy);bottom:0;left:30%;animation-delay:4s;"></div>
 
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-20 md:py-28 w-full">
-      <div class="text-center">
+  <div class="max-w-6xl mx-auto px-4 md:px-6 grid md:grid-cols-2 gap-12 items-center relative z-10">
 
-        <!-- Logo Badge -->
-        <div class="flex justify-center mb-8" data-aos="zoom-in" data-aos-duration="800">
-          <div class="logo-ring">
-            <div class="w-24 h-24 md:w-28 md:h-28 rounded-full bg-gradient-to-br from-navy to-royal flex items-center justify-center border-2 border-cyan/30 shadow-2xl" style="box-shadow:0 0 40px rgba(53,214,255,0.3), 0 0 80px rgba(31,111,235,0.2)">
-              <div class="text-center">
-                <div class="font-display font-800 text-lg text-white leading-none">ZH</div>
-                <div class="text-cyan text-xs font-semibold tracking-widest mt-0.5">HUB</div>
-              </div>
-            </div>
-          </div>
-        </div>
+    <!-- Left: Text -->
+    <div>
+      <div class="badge-pill mb-6" data-aos="fade-up" data-aos-delay="0">
+        <span class="w-2 h-2 rounded-full bg-cyan animate-pulse"></span>
+        Layanan Akademik #1 Terpercaya
+      </div>
 
-        <!-- Brand Name -->
-        <div class="mb-5" data-aos="fade-up" data-aos-delay="100">
-          <p class="section-label mb-5">✦ Layanan Akademik Terpercaya</p>
-          <h1 class="section-title font-display font-800 text-white leading-tight px-4">
-            Bantu Selesaikan Tugasmu<br />
-            <span class="gradient-text glow-text">dengan Cepat &amp; Profesional</span>
-          </h1>
-        </div>
+      <h1 class="font-sora font-extrabold text-4xl md:text-5xl lg:text-6xl leading-tight text-navy mb-6"
+          data-aos="fade-up" data-aos-delay="100">
+        Bantu Selesaikan<br/>
+        <span class="gradient-text">Tugasmu</span> dengan<br/>
+        Cepat &amp; Profesional
+      </h1>
 
-        <!-- Subheadline -->
-        <p class="text-white/65 text-base md:text-lg max-w-2xl mx-auto leading-relaxed mb-10 px-4" data-aos="fade-up" data-aos-delay="200">
-          Layanan akademik terpercaya untuk makalah, laporan, PPT, website, UI/UX,<br class="hidden md:block" />
-          dan kebutuhan akademik lainnya — <strong class="text-white/90">Aman, Cepat, dan Berkualitas.</strong>
-        </p>
+      <p class="text-gray-500 text-base md:text-lg leading-relaxed mb-8 max-w-md"
+         data-aos="fade-up" data-aos-delay="200">
+        Layanan akademik terpercaya untuk makalah, laporan, PPT, website, UI/UX, dan kebutuhan akademik lainnya. Aman, cepat, dan terjamin kualitasnya.
+      </p>
 
-        <!-- CTA Buttons -->
-        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16" data-aos="fade-up" data-aos-delay="300">
-          <a href="https://wa.me/6285143387013?text=Halo%20ZVRNCE-HUB%20%F0%9F%91%8B%0A%0ASaya%20tertarik%20menggunakan%20layanan%20berikut:%0A%0A%E2%96%A1%20Makalah%20/%20Artikel%0A%E2%96%A1%20Laporan%0A%E2%96%A1%20PPT%20Presentasi%0A%E2%96%A1%20PPT%20Interactive%0A%E2%96%A1%20Website%0A%E2%96%A1%20UI/UX%20Design%0A%E2%96%A1%20Lainnya%0A%0AMohon%20informasi%20harga%20dan%20estimasi%20pengerjaannya." target="_blank" rel="noopener noreferrer" class="btn-primary text-base px-8 py-4">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      <div class="flex flex-wrap gap-4" data-aos="fade-up" data-aos-delay="300">
+        <a href="https://wa.me/6285143387013?text=Halo%20ZVRNCE-HUB%20%F0%9F%91%8B%0A%0ASaya%20tertarik%20menggunakan%20layanan%20berikut:%0A%0A%E2%96%A1%20Makalah%20/%20Artikel%0A%E2%96%A1%20Laporan%0A%E2%96%A1%20PPT%20Presentasi%0A%E2%96%A1%20PPT%20Interactive%0A%E2%96%A1%20Website%0A%E2%96%A1%20UI/UX%20Design%0A%E2%96%A1%20Lainnya%0A%0AMohon%20informasi%20harga%20dan%20estimasi%20pengerjaannya."
+           target="_blank" rel="noopener noreferrer"
+           class="btn-primary flex items-center gap-2.5 px-7 py-3.5 rounded-2xl font-semibold text-sm shadow-lg">
+          <span class="flex items-center gap-2.5">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
             Hubungi WhatsApp
-          </a>
-          <a href="#layanan" class="btn-outline text-base px-8 py-4">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            Lihat Layanan
-          </a>
-        </div>
+          </span>
+        </a>
+        <a href="#services"
+           class="btn-outline flex items-center gap-2.5 px-7 py-3.5 rounded-2xl font-semibold text-sm">
+          <i data-lucide="grid-2x2" class="w-5 h-5"></i>
+          Lihat Layanan
+        </a>
+      </div>
 
-        <!-- Trust Badges -->
-        <div class="flex flex-wrap justify-center gap-x-8 gap-y-3 text-white/50 text-sm" data-aos="fade-up" data-aos-delay="400">
-          <span class="flex items-center gap-2"><span class="text-green-400">✓</span> 100+ Proyek Selesai</span>
-          <span class="flex items-center gap-2"><span class="text-green-400">✓</span> 98% Klien Puas</span>
-          <span class="flex items-center gap-2"><span class="text-green-400">✓</span> 24/7 Fast Response</span>
-          <span class="flex items-center gap-2"><span class="text-green-400">✓</span> 100% Data Aman</span>
+      <!-- Trust badges -->
+      <div class="flex flex-wrap gap-6 mt-10" data-aos="fade-up" data-aos-delay="400">
+        <div class="flex items-center gap-2 text-xs text-gray-500 font-medium">
+          <i data-lucide="shield-check" class="w-4 h-4 text-royal"></i>
+          Data 100% Aman
         </div>
-
-        <!-- Scroll Indicator -->
-        <div class="flex justify-center mt-16" data-aos="fade-in" data-aos-delay="600">
-          <div class="scroll-indicator"></div>
+        <div class="flex items-center gap-2 text-xs text-gray-500 font-medium">
+          <i data-lucide="refresh-cw" class="w-4 h-4 text-royal"></i>
+          Revisi Gratis
+        </div>
+        <div class="flex items-center gap-2 text-xs text-gray-500 font-medium">
+          <i data-lucide="clock" class="w-4 h-4 text-royal"></i>
+          Respon 24/7
         </div>
       </div>
     </div>
-  </section>
 
-
-  <!-- ═══════════════════════════════════════════════════
-       SECTION 2 — KEUNGGULAN
-  ═══════════════════════════════════════════════════ -->
-  <section id="keunggulan" class="py-20 md:py-28 relative">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-
-      <div class="text-center mb-14" data-aos="fade-up">
-        <p class="section-label mb-4">✦ Mengapa Kami?</p>
-        <h2 class="section-title font-display text-white mb-4">Keunggulan <span class="gradient-text">ZVRNCE-HUB</span></h2>
-        <div class="glow-divider mt-4"></div>
-        <p class="text-white/55 mt-5 max-w-xl mx-auto text-sm">Kami hadir untuk memberikan yang terbaik — bukan hanya mengerjakan tugas, tapi memastikan kamu puas dengan hasilnya.</p>
+    <!-- Right: Illustration -->
+    <div class="hero-illustration relative flex items-center justify-center" data-aos="fade-left" data-aos-delay="200">
+      <!-- Main card -->
+      <div class="hero-card p-6 w-72 shadow-2xl relative z-20 float-icon" style="animation-delay:0s;">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navy to-royal flex items-center justify-center">
+            <i data-lucide="file-text" class="w-5 h-5 text-white"></i>
+          </div>
+          <div>
+            <p class="font-sora font-semibold text-navy text-sm">Makalah Selesai</p>
+            <p class="text-xs text-gray-400">2 jam lebih cepat</p>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <div class="flex justify-between text-xs text-gray-500">
+            <span>Progress</span><span class="text-royal font-semibold">100%</span>
+          </div>
+          <div class="w-full bg-gray-100 rounded-full h-2">
+            <div class="h-2 rounded-full bg-gradient-to-r from-royal to-cyan" style="width:100%"></div>
+          </div>
+        </div>
+        <div class="mt-4 flex items-center gap-2 text-xs text-green-600 font-semibold bg-green-50 rounded-xl px-3 py-2">
+          <i data-lucide="check-circle" class="w-4 h-4"></i> Terkirim ke klien
+        </div>
       </div>
 
-      <div class="grid grid-cols-2 md:grid-cols-3 gap-5 md:gap-6">
-        <!-- Card 1 -->
-        <div class="feature-card" data-aos="fade-up" data-aos-delay="0">
-          <span class="feature-icon">⚡</span>
-          <h3 class="font-display font-700 text-white text-base mb-2">Penyelesaian Cepat</h3>
-          <p class="text-white/55 text-sm leading-relaxed">Dikerjakan dengan efisien tanpa mengabaikan kualitas. Deadline kamu adalah prioritas kami.</p>
+      <!-- Floating mini cards -->
+      <div class="hero-card absolute -top-4 -right-4 p-4 flex items-center gap-3 z-30 float-icon" style="animation-delay:1s;">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan to-royal flex items-center justify-center">
+          <i data-lucide="star" class="w-4 h-4 text-white fill-white"></i>
         </div>
-        <!-- Card 2 -->
-        <div class="feature-card" data-aos="fade-up" data-aos-delay="80">
-          <span class="feature-icon">🛡️</span>
-          <h3 class="font-display font-700 text-white text-base mb-2">Terpercaya</h3>
-          <p class="text-white/55 text-sm leading-relaxed">Ratusan mahasiswa telah mempercayakan kebutuhan akademiknya kepada kami sejak awal berdiri.</p>
-        </div>
-        <!-- Card 3 -->
-        <div class="feature-card" data-aos="fade-up" data-aos-delay="160">
-          <span class="feature-icon">📄</span>
-          <h3 class="font-display font-700 text-white text-base mb-2">Hasil Berkualitas</h3>
-          <p class="text-white/55 text-sm leading-relaxed">Setiap tugas dikerjakan secara profesional, rapi, dan sesuai standar akademik yang berlaku.</p>
-        </div>
-        <!-- Card 4 -->
-        <div class="feature-card" data-aos="fade-up" data-aos-delay="0">
-          <span class="feature-icon">🔒</span>
-          <h3 class="font-display font-700 text-white text-base mb-2">Kerahasiaan Terjamin</h3>
-          <p class="text-white/55 text-sm leading-relaxed">Identitas dan data kamu sepenuhnya terlindungi. Kami menjaga privasi setiap klien dengan ketat.</p>
-        </div>
-        <!-- Card 5 -->
-        <div class="feature-card" data-aos="fade-up" data-aos-delay="80">
-          <span class="feature-icon">🔄</span>
-          <h3 class="font-display font-700 text-white text-base mb-2">Revisi Gratis</h3>
-          <p class="text-white/55 text-sm leading-relaxed">Tidak puas? Kami siap revisi sesuai kebutuhan hingga kamu benar-benar puas dengan hasilnya.</p>
-        </div>
-        <!-- Card 6 -->
-        <div class="feature-card" data-aos="fade-up" data-aos-delay="160">
-          <span class="feature-icon">🎯</span>
-          <h3 class="font-display font-700 text-white text-base mb-2">Tepat Waktu</h3>
-          <p class="text-white/55 text-sm leading-relaxed">Pengerjaan selalu selesai sesuai kesepakatan. Tidak ada alasan untuk terlambat mengumpulkan tugas.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ═══════════════════════════════════════════════════
-       SECTION 3 — LAYANAN
-  ═══════════════════════════════════════════════════ -->
-  <section id="layanan" class="py-20 md:py-28 relative" style="background: linear-gradient(180deg, transparent 0%, rgba(11,46,109,0.15) 50%, transparent 100%)">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-
-      <div class="text-center mb-14" data-aos="fade-up">
-        <p class="section-label mb-4">✦ Apa yang Kami Tawarkan</p>
-        <h2 class="section-title font-display text-white mb-4">Layanan <span class="gradient-text">Unggulan Kami</span></h2>
-        <div class="glow-divider mt-4"></div>
-        <p class="text-white/55 mt-5 max-w-xl mx-auto text-sm">Dari penulisan akademik hingga desain digital — kami siap handle semua kebutuhanmu.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-
-        <!-- Card 1: Academic & Writing -->
-        <div class="service-card" data-aos="fade-up" data-aos-delay="0">
-          <div class="flex items-center gap-4 mb-6">
-            <div class="w-14 h-14 rounded-2xl flex items-center justify-center" style="background: linear-gradient(135deg, #1F6FEB, #35D6FF); box-shadow: 0 8px 24px rgba(31,111,235,0.4)">
-              <svg width="28" height="28" fill="none" stroke="white" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            </div>
-            <div>
-              <h3 class="font-display font-700 text-white text-lg">Academic &amp; Writing</h3>
-              <p class="text-cyan text-xs font-semibold tracking-widest mt-0.5">PENULISAN</p>
-            </div>
-          </div>
-          <div class="space-y-3">
-            <div class="flex items-center gap-3 text-white/75 text-sm">
-              <span class="w-1.5 h-1.5 rounded-full bg-cyan flex-shrink-0"></span>Makalah / Artikel
-            </div>
-            <div class="flex items-center gap-3 text-white/75 text-sm">
-              <span class="w-1.5 h-1.5 rounded-full bg-cyan flex-shrink-0"></span>Laporan (PKL, KKN, dll)
-            </div>
-            <div class="flex items-center gap-3 text-white/75 text-sm">
-              <span class="w-1.5 h-1.5 rounded-full bg-cyan flex-shrink-0"></span>Parafrase Teks
-            </div>
-            <div class="flex items-center gap-3 text-white/75 text-sm">
-              <span class="w-1.5 h-1.5 rounded-full bg-cyan flex-shrink-0"></span>Resume Materi
-            </div>
-          </div>
-          <a href="https://wa.me/6285143387013?text=Halo%20ZVRNCE-HUB%20%F0%9F%91%8B%0A%0ASaya%20tertarik%20menggunakan%20layanan%20berikut:%0A%0A%E2%96%A1%20Makalah%20/%20Artikel%0A%E2%96%A1%20Laporan%0A%E2%96%A1%20PPT%20Presentasi%0A%E2%96%A1%20PPT%20Interactive%0A%E2%96%A1%20Website%0A%E2%96%A1%20UI/UX%20Design%0A%E2%96%A1%20Lainnya%0A%0AMohon%20informasi%20harga%20dan%20estimasi%20pengerjaannya." target="_blank" rel="noopener noreferrer" class="btn-outline mt-6 text-sm w-full justify-center">Pesan Sekarang →</a>
-        </div>
-
-        <!-- Card 2: Formatting & Research -->
-        <div class="service-card" data-aos="fade-up" data-aos-delay="120">
-          <div class="flex items-center gap-4 mb-6">
-            <div class="w-14 h-14 rounded-2xl flex items-center justify-center" style="background: linear-gradient(135deg, #0B2E6D, #1F6FEB); box-shadow: 0 8px 24px rgba(31,111,235,0.4)">
-              <svg width="28" height="28" fill="none" stroke="white" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/></svg>
-            </div>
-            <div>
-              <h3 class="font-display font-700 text-white text-lg">Formatting &amp; Research</h3>
-              <p class="text-cyan text-xs font-semibold tracking-widest mt-0.5">RISET</p>
-            </div>
-          </div>
-          <div class="space-y-3">
-            <div class="flex items-center gap-3 text-white/75 text-sm">
-              <span class="w-1.5 h-1.5 rounded-full bg-cyan flex-shrink-0"></span>Formatting Word / APA / IEEE
-            </div>
-            <div class="flex items-center gap-3 text-white/75 text-sm">
-              <span class="w-1.5 h-1.5 rounded-full bg-cyan flex-shrink-0"></span>Search Jurnal Ilmiah
-            </div>
-            <div class="flex items-center gap-3 text-white/75 text-sm">
-              <span class="w-1.5 h-1.5 rounded-full bg-cyan flex-shrink-0"></span>Parafrase Akademik
-            </div>
-            <div class="flex items-center gap-3 text-white/75 text-sm">
-              <span class="w-1.5 h-1.5 rounded-full bg-cyan flex-shrink-0"></span>Referensi &amp; Sitasi
-            </div>
-          </div>
-          <a href="https://wa.me/6285143387013?text=Halo%20ZVRNCE-HUB%20%F0%9F%91%8B%0A%0ASaya%20tertarik%20menggunakan%20layanan%20berikut:%0A%0A%E2%96%A1%20Makalah%20/%20Artikel%0A%E2%96%A1%20Laporan%0A%E2%96%A1%20PPT%20Presentasi%0A%E2%96%A1%20PPT%20Interactive%0A%E2%96%A1%20Website%0A%E2%96%A1%20UI/UX%20Design%0A%E2%96%A1%20Lainnya%0A%0AMohon%20informasi%20harga%20dan%20estimasi%20pengerjaannya." target="_blank" rel="noopener noreferrer" class="btn-outline mt-6 text-sm w-full justify-center">Pesan Sekarang →</a>
-        </div>
-
-        <!-- Card 3: Web & Visual Design -->
-        <div class="service-card" data-aos="fade-up" data-aos-delay="240">
-          <div class="flex items-center gap-4 mb-6">
-            <div class="w-14 h-14 rounded-2xl flex items-center justify-center" style="background: linear-gradient(135deg, #35D6FF, #1F6FEB); box-shadow: 0 8px 24px rgba(53,214,255,0.4)">
-              <svg width="28" height="28" fill="none" stroke="white" stroke-width="1.8" viewBox="0 0 24 24"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
-            </div>
-            <div>
-              <h3 class="font-display font-700 text-white text-lg">Web &amp; Visual Design</h3>
-              <p class="text-cyan text-xs font-semibold tracking-widest mt-0.5">DESAIN</p>
-            </div>
-          </div>
-          <div class="space-y-3">
-            <!-- PPT Presentasi -->
-            <div class="flex items-center gap-3 text-white/75 text-sm">
-              <div class="w-7 h-7 rounded-full bg-navy flex items-center justify-center flex-shrink-0 border border-white/10">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M3 3h18v14H3z" opacity=".2"/><path d="M3 3h18v14H3zM3 21l4-4h10l4 4M12 9v4M10 9h4"/></svg>
-              </div>
-              PPT Presentasi
-            </div>
-            <!-- PPT Interactive -->
-            <div class="flex items-center gap-3 text-white/75 text-sm">
-              <div class="w-7 h-7 rounded-full bg-navy flex items-center justify-center flex-shrink-0 border border-white/10">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M5 8h3M5 12h5M5 16h3m4-11h6a1 1 0 011 1v10a1 1 0 01-1 1h-6"/><circle cx="12" cy="12" r="3" fill="white" stroke="none"/></svg>
-              </div>
-              PPT Interactive
-            </div>
-            <!-- Website -->
-            <div class="flex items-center gap-3 text-white/75 text-sm">
-              <div class="w-7 h-7 rounded-full bg-navy flex items-center justify-center flex-shrink-0 border border-white/10">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
-              </div>
-              Website
-            </div>
-            <!-- UI/UX -->
-            <div class="flex items-center gap-3 text-white/75 text-sm">
-              <div class="w-7 h-7 rounded-full bg-navy flex items-center justify-center flex-shrink-0 border border-white/10">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
-              </div>
-              UI/UX Design
-            </div>
-          </div>
-          <a href="https://wa.me/6285143387013?text=Halo%20ZVRNCE-HUB%20%F0%9F%91%8B%0A%0ASaya%20tertarik%20menggunakan%20layanan%20berikut:%0A%0A%E2%96%A1%20Makalah%20/%20Artikel%0A%E2%96%A1%20Laporan%0A%E2%96%A1%20PPT%20Presentasi%0A%E2%96%A1%20PPT%20Interactive%0A%E2%96%A1%20Website%0A%E2%96%A1%20UI/UX%20Design%0A%E2%96%A1%20Lainnya%0A%0AMohon%20informasi%20harga%20dan%20estimasi%20pengerjaannya." target="_blank" rel="noopener noreferrer" class="btn-outline mt-6 text-sm w-full justify-center">Pesan Sekarang →</a>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ═══════════════════════════════════════════════════
-       SECTION 4 — STATISTIK
-  ═══════════════════════════════════════════════════ -->
-  <section id="statistik" class="py-20 md:py-24 relative" style="background: linear-gradient(135deg, rgba(11,46,109,0.3) 0%, rgba(7,28,69,0.5) 100%)">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="text-center mb-14" data-aos="fade-up">
-        <p class="section-label mb-4">✦ Pencapaian Kami</p>
-        <h2 class="section-title font-display text-white mb-4">Angka yang <span class="gradient-text">Bicara Sendiri</span></h2>
-        <div class="glow-divider mt-4"></div>
-      </div>
-
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-5 md:gap-6">
-        <div class="stat-card" data-aos="zoom-in" data-aos-delay="0">
-          <div class="stat-number" id="count-1">0</div>
-          <div class="text-white font-display font-600 mt-1 text-base">+</div>
-          <div class="text-white/60 text-sm mt-2 font-medium">Proyek Selesai</div>
-        </div>
-        <div class="stat-card" data-aos="zoom-in" data-aos-delay="100">
-          <div class="stat-number" id="count-2">0</div>
-          <div class="text-white font-display font-600 mt-1 text-base">%</div>
-          <div class="text-white/60 text-sm mt-2 font-medium">Kepuasan Klien</div>
-        </div>
-        <div class="stat-card" data-aos="zoom-in" data-aos-delay="200">
-          <div class="stat-number" id="count-3">24</div>
-          <div class="text-white font-display font-600 mt-1 text-base">/7</div>
-          <div class="text-white/60 text-sm mt-2 font-medium">Fast Response</div>
-        </div>
-        <div class="stat-card" data-aos="zoom-in" data-aos-delay="300">
-          <div class="stat-number" id="count-4">0</div>
-          <div class="text-white font-display font-600 mt-1 text-base">%</div>
-          <div class="text-white/60 text-sm mt-2 font-medium">Data Aman</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ═══════════════════════════════════════════════════
-       SECTION 5 — TESTIMONI
-  ═══════════════════════════════════════════════════ -->
-  <section id="testimoni" class="py-20 md:py-28 relative">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6">
-
-      <div class="text-center mb-14" data-aos="fade-up">
-        <p class="section-label mb-4">✦ Kata Mereka</p>
-        <h2 class="section-title font-display text-white mb-4">Testimoni <span class="gradient-text">Klien Kami</span></h2>
-        <div class="glow-divider mt-4"></div>
-      </div>
-
-      <div class="relative" data-aos="fade-up" data-aos-delay="150">
-        <!-- Slider Container -->
-        <div id="testimonial-slider">
-
-          <!-- Testi 1 -->
-          <div class="testimonial-card active">
-            <div class="stars mb-4">★★★★★</div>
-            <blockquote class="text-white/80 text-base leading-relaxed mb-6 italic">
-              "Laporan PKL saya selesai dalam 2 hari dengan kualitas yang sangat memuaskan. Formatnya rapi, isinya lengkap, dan dosenpun langsung ACC tanpa revisi. Sangat recommended!"
-            </blockquote>
-            <div class="flex items-center gap-4">
-              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-royal to-cyan flex items-center justify-center font-display font-700 text-white text-lg">A</div>
-              <div>
-                <div class="font-display font-600 text-white">Arini Rahmawati</div>
-                <div class="text-white/45 text-sm">Universitas Brawijaya — Teknik Informatika</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Testi 2 -->
-          <div class="testimonial-card">
-            <div class="stars mb-4">★★★★★</div>
-            <blockquote class="text-white/80 text-base leading-relaxed mb-6 italic">
-              "Butuh PPT interaktif buat seminar dalam 24 jam — dan ZVRNCE-HUB berhasil! Desainnya modern banget, presentasiku jadi paling keren di kelas. Tim yang super responsif!"
-            </blockquote>
-            <div class="flex items-center gap-4">
-              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-cyan to-navy flex items-center justify-center font-display font-700 text-white text-lg">R</div>
-              <div>
-                <div class="font-display font-600 text-white">Rizky Firmansyah</div>
-                <div class="text-white/45 text-sm">Universitas Airlangga — Manajemen</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Testi 3 -->
-          <div class="testimonial-card">
-            <div class="stars mb-4">★★★★★</div>
-            <blockquote class="text-white/80 text-base leading-relaxed mb-6 italic">
-              "Sudah 3x pesan di sini — makalah, laporan, dan website tugas akhir. Kualitasnya konsisten, harganya terjangkau, dan pengerjaan selalu tepat waktu. Tidak akan pindah tempat lain!"
-            </blockquote>
-            <div class="flex items-center gap-4">
-              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-royal to-navy flex items-center justify-center font-display font-700 text-white text-lg">D</div>
-              <div>
-                <div class="font-display font-600 text-white">Dinda Kusumawati</div>
-                <div class="text-white/45 text-sm">UNESA — Pendidikan Bahasa Inggris</div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Slider Controls -->
-        <div class="flex justify-center gap-3 mt-8">
-          <div class="slider-dot active" onclick="goToSlide(0)"></div>
-          <div class="slider-dot" onclick="goToSlide(1)"></div>
-          <div class="slider-dot" onclick="goToSlide(2)"></div>
-        </div>
-
-        <!-- Prev / Next -->
-        <div class="flex justify-center gap-4 mt-5">
-          <button onclick="prevSlide()" class="w-10 h-10 rounded-full border border-cyan/30 flex items-center justify-center text-cyan hover:bg-cyan/10 transition-all hover:border-cyan/60">
-            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
-          </button>
-          <button onclick="nextSlide()" class="w-10 h-10 rounded-full border border-cyan/30 flex items-center justify-center text-cyan hover:bg-cyan/10 transition-all hover:border-cyan/60">
-            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ═══════════════════════════════════════════════════
-       SECTION 6 — FAQ
-  ═══════════════════════════════════════════════════ -->
-  <section id="faq" class="py-20 md:py-28 relative" style="background: linear-gradient(180deg, transparent, rgba(11,46,109,0.15), transparent)">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6">
-
-      <div class="text-center mb-14" data-aos="fade-up">
-        <p class="section-label mb-4">✦ Pertanyaan Umum</p>
-        <h2 class="section-title font-display text-white mb-4">Ada yang <span class="gradient-text">Ingin Ditanya?</span></h2>
-        <div class="glow-divider mt-4"></div>
-      </div>
-
-      <div class="space-y-4" data-aos="fade-up" data-aos-delay="100">
-
-        <!-- FAQ 1 -->
-        <div class="faq-item" onclick="toggleFaq(this)">
-          <div class="faq-question">
-            <span>Apakah tugas saya dijamin aman dan rahasia?</span>
-            <div class="faq-icon">+</div>
-          </div>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              Ya, privasi dan kerahasiaan klien adalah prioritas utama kami. Semua data, identitas, dan tugas yang kamu kirim tidak akan kami sebarkan atau gunakan untuk kepentingan lain. Kami menjaga kepercayaan kamu sepenuhnya.
-            </div>
-          </div>
-        </div>
-
-        <!-- FAQ 2 -->
-        <div class="faq-item" onclick="toggleFaq(this)">
-          <div class="faq-question">
-            <span>Apakah bisa melakukan revisi jika tidak puas?</span>
-            <div class="faq-icon">+</div>
-          </div>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              Tentu! Kami menyediakan layanan revisi gratis sesuai kebutuhan. Jika hasil tidak sesuai ekspektasimu, cukup sampaikan apa yang perlu diubah dan kami akan segera merevisinya tanpa biaya tambahan.
-            </div>
-          </div>
-        </div>
-
-        <!-- FAQ 3 -->
-        <div class="faq-item" onclick="toggleFaq(this)">
-          <div class="faq-question">
-            <span>Berapa lama waktu pengerjaan tugas?</span>
-            <div class="faq-icon">+</div>
-          </div>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              Waktu pengerjaan bervariasi tergantung jenis dan kompleksitas tugas. Makalah/laporan biasanya 1–3 hari, PPT 1–2 hari, dan website/UI-UX bisa 3–7 hari. Untuk kebutuhan mendadak, kami juga menyediakan layanan express — silakan diskusikan langsung via WhatsApp.
-            </div>
-          </div>
-        </div>
-
-        <!-- FAQ 4 -->
-        <div class="faq-item" onclick="toggleFaq(this)">
-          <div class="faq-question">
-            <span>Apakah menerima layanan pembuatan website dan UI/UX?</span>
-            <div class="faq-icon">+</div>
-          </div>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              Ya! Kami melayani pembuatan website (HTML/CSS/JS, landing page, profile web) dan desain UI/UX (Figma, wireframe, prototype). Cocok untuk tugas akhir, project akademik, maupun kebutuhan pribadi. Hubungi kami untuk konsultasi gratis.
-            </div>
-          </div>
-        </div>
-
-        <!-- FAQ 5 -->
-        <div class="faq-item" onclick="toggleFaq(this)">
-          <div class="faq-question">
-            <span>Apakah menerima tugas mendadak atau urgent?</span>
-            <div class="faq-icon">+</div>
-          </div>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              Ya, kami menerima pesanan mendadak! Dengan layanan express kami, tugas bisa selesai dalam waktu lebih singkat (bahkan dalam hitungan jam untuk jenis tertentu). Mungkin ada biaya tambahan untuk layanan express, namun kualitas tetap terjaga. Chat kami segera!
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ═══════════════════════════════════════════════════
-       SECTION 7 — CTA AKHIR
-  ═══════════════════════════════════════════════════ -->
-  <section class="py-20 md:py-24 relative">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6" data-aos="zoom-in" data-aos-duration="700">
-      <div class="cta-section p-10 md:p-16 text-center relative overflow-hidden">
-        <!-- BG decoration -->
-        <div class="absolute inset-0 pointer-events-none">
-          <div class="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-32 bg-cyan opacity-5 blur-3xl rounded-full"></div>
-          <div class="absolute bottom-0 right-0 w-64 h-64 bg-royal opacity-10 blur-3xl rounded-full"></div>
-        </div>
-
-        <div class="relative z-10">
-          <p class="section-label mb-6">✦ Siap Memulai?</p>
-          <h2 class="section-title font-display text-white mb-5">
-            Tugas Lain? <span class="gradient-text">Hubungi Kami Sekarang</span>
-          </h2>
-          <p class="text-white/60 text-base md:text-lg max-w-xl mx-auto mb-10 leading-relaxed">
-            Kirim kebutuhanmu melalui WhatsApp dan dapatkan respons cepat dari tim kami. Konsultasi gratis, tidak ada kewajiban!
-          </p>
-          <a href="https://wa.me/6285143387013?text=Halo%20ZVRNCE-HUB%20%F0%9F%91%8B%0A%0ASaya%20tertarik%20menggunakan%20layanan%20berikut:%0A%0A%E2%96%A1%20Makalah%20/%20Artikel%0A%E2%96%A1%20Laporan%0A%E2%96%A1%20PPT%20Presentasi%0A%E2%96%A1%20PPT%20Interactive%0A%E2%96%A1%20Website%0A%E2%96%A1%20UI/UX%20Design%0A%E2%96%A1%20Lainnya%0A%0AMohon%20informasi%20harga%20dan%20estimasi%20pengerjaannya." target="_blank" rel="noopener noreferrer" class="btn-primary text-base px-10 py-4">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-            Chat WhatsApp Sekarang
-          </a>
-
-          <div class="flex items-center justify-center gap-2 mt-8 text-white/40 text-sm">
-            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            <span>+62 851-4338-7013</span>
-            <span class="mx-2">·</span>
-            <span>Respon dalam hitungan menit</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ═══════════════════════════════════════════════════
-       FOOTER
-  ═══════════════════════════════════════════════════ -->
-  <footer class="footer-bg py-12 md:py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
-
-        <!-- Brand -->
-        <div class="md:col-span-2">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-royal to-cyan flex items-center justify-center text-white font-display font-700 text-sm" style="box-shadow:0 0 16px rgba(53,214,255,0.35)">ZH</div>
-            <span class="font-display font-800 text-xl text-white">ZVRNCE<span class="gradient-text">-HUB</span></span>
-          </div>
-          <p class="text-white/50 text-sm leading-relaxed max-w-xs mb-5">
-            Solusi Tugas, Hasil Berkualitas. Aman, Cepat, dan Terpercaya. Kami hadir untuk mendukung perjalanan akademikmu.
-          </p>
-          <a href="https://wa.me/6285143387013?text=Halo%20ZVRNCE-HUB%20%F0%9F%91%8B%0A%0ASaya%20tertarik%20menggunakan%20layanan%20berikut:%0A%0A%E2%96%A1%20Makalah%20/%20Artikel%0A%E2%96%A1%20Laporan%0A%E2%96%A1%20PPT%20Presentasi%0A%E2%96%A1%20PPT%20Interactive%0A%E2%96%A1%20Website%0A%E2%96%A1%20UI/UX%20Design%0A%E2%96%A1%20Lainnya%0A%0AMohon%20informasi%20harga%20dan%20estimasi%20pengerjaannya." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-green-500/15 border border-green-500/30 rounded-full px-5 py-2.5 text-green-400 text-sm font-semibold hover:bg-green-500/25 transition-all">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-            +62 851-4338-7013
-          </a>
-        </div>
-
-        <!-- Academic & Writing -->
         <div>
-          <h4 class="font-display font-700 text-white text-sm mb-4 tracking-widest uppercase">Academic &amp; Writing</h4>
-          <ul class="space-y-2.5 text-white/50 text-sm">
-            <li><a href="#layanan" class="hover:text-cyan transition-colors">Makalah / Artikel</a></li>
-            <li><a href="#layanan" class="hover:text-cyan transition-colors">Laporan</a></li>
-            <li><a href="#layanan" class="hover:text-cyan transition-colors">Parafrase</a></li>
-            <li><a href="#layanan" class="hover:text-cyan transition-colors">Resume Materi</a></li>
-          </ul>
+          <p class="font-sora font-bold text-navy text-sm">4.9★</p>
+          <p class="text-xs text-gray-400">Rating Klien</p>
         </div>
-
-        <!-- Services -->
-        <div>
-          <h4 class="font-display font-700 text-white text-sm mb-4 tracking-widest uppercase">Web &amp; Visual</h4>
-          <ul class="space-y-2.5 text-white/50 text-sm">
-            <li><a href="#layanan" class="hover:text-cyan transition-colors">PPT Presentasi</a></li>
-            <li><a href="#layanan" class="hover:text-cyan transition-colors">PPT Interactive</a></li>
-            <li><a href="#layanan" class="hover:text-cyan transition-colors">Website</a></li>
-            <li><a href="#layanan" class="hover:text-cyan transition-colors">UI/UX Design</a></li>
-          </ul>
-        </div>
-
       </div>
 
-      <!-- Divider -->
-      <div class="border-t border-white/8 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-        <p class="text-white/30 text-sm">© 2026 ZVRNCE-HUB. All Rights Reserved.</p>
-        <p class="text-white/30 text-xs">Jasa Joki Tugas &amp; Layanan Akademik Terpercaya</p>
+      <div class="hero-card absolute -bottom-6 -left-4 p-4 flex items-center gap-3 z-30 float-icon" style="animation-delay:2s;">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-navy to-royal flex items-center justify-center">
+          <i data-lucide="users" class="w-4 h-4 text-white"></i>
+        </div>
+        <div>
+          <p class="font-sora font-bold text-navy text-sm">100+ Proyek</p>
+          <p class="text-xs text-gray-400">Berhasil Diselesaikan</p>
+        </div>
+      </div>
+
+      <div class="hero-card absolute top-1/2 -left-10 p-3 flex items-center gap-2 z-30 float-icon" style="animation-delay:3s;">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center">
+          <i data-lucide="message-circle" class="w-4 h-4 text-white"></i>
+        </div>
+        <p class="text-xs font-semibold text-navy">Fast Reply!</p>
       </div>
     </div>
-  </footer>
+  </div>
 
+  <!-- Wave divider -->
+  <div class="wave-divider absolute bottom-0 left-0 right-0">
+    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#f0f6ff"/>
+    </svg>
+  </div>
+</section>
 
-  <!-- ═══════════════════════════════════════════════════
-       FLOATING WHATSAPP BUTTON
-  ═══════════════════════════════════════════════════ -->
-  <a href="https://wa.me/6285143387013?text=Halo%20ZVRNCE-HUB%20%F0%9F%91%8B%0A%0ASaya%20tertarik%20menggunakan%20layanan%20berikut:%0A%0A%E2%96%A1%20Makalah%20/%20Artikel%0A%E2%96%A1%20Laporan%0A%E2%96%A1%20PPT%20Presentasi%0A%E2%96%A1%20PPT%20Interactive%0A%E2%96%A1%20Website%0A%E2%96%A1%20UI/UX%20Design%0A%E2%96%A1%20Lainnya%0A%0AMohon%20informasi%20harga%20dan%20estimasi%20pengerjaannya." target="_blank" rel="noopener noreferrer" class="wa-float" title="Chat via WhatsApp">
-    <svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-  </a>
+<!-- ════════════════════ FEATURES ════════════════════ -->
+<section id="features" class="section-blue py-20 px-4 md:px-6">
+  <div class="max-w-6xl mx-auto">
 
+    <div class="text-center mb-14" data-aos="fade-up">
+      <div class="badge-pill mx-auto mb-4">Mengapa ZVRNCE-HUB?</div>
+      <h2 class="font-sora font-extrabold text-3xl md:text-4xl text-navy mb-4">Keunggulan Layanan Kami</h2>
+      <p class="text-gray-500 max-w-lg mx-auto">Dipercaya ratusan mahasiswa karena komitmen kami pada kualitas, keamanan, dan ketepatan waktu.</p>
+    </div>
 
-  <!-- ═══════════════════════════════════════════════════
-       JAVASCRIPT
-  ═══════════════════════════════════════════════════ -->
-  <script>
-    // ── AOS Init
-    AOS.init({
-      once: true,
-      duration: 700,
-      easing: 'ease-out-cubic',
-      offset: 60
-    });
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
-    // ── Mobile Menu
-    function toggleMenu() {
-      const m = document.getElementById('mobile-menu');
-      m.classList.toggle('hidden');
-    }
+      <!-- Feature 1 -->
+      <div class="feature-card p-7" data-aos="fade-up" data-aos-delay="0">
+        <div class="feature-icon-wrap mb-5">
+          <i data-lucide="zap" class="w-6 h-6 text-royal"></i>
+        </div>
+        <h3 class="font-sora font-bold text-lg text-navy mb-2">⚡ Penyelesaian Cepat</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Pengerjaan efisien dengan tenggat waktu yang ketat. Tugas selesai tepat waktu, bahkan untuk deadline mendadak.</p>
+      </div>
 
-    // ── Testimonial Slider
-    let currentSlide = 0;
-    const cards = document.querySelectorAll('.testimonial-card');
-    const dots = document.querySelectorAll('.slider-dot');
+      <!-- Feature 2 -->
+      <div class="feature-card p-7" data-aos="fade-up" data-aos-delay="80">
+        <div class="feature-icon-wrap mb-5">
+          <i data-lucide="shield-check" class="w-6 h-6 text-royal"></i>
+        </div>
+        <h3 class="font-sora font-bold text-lg text-navy mb-2">🛡️ Terpercaya</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Ratusan klien puas telah mempercayakan tugas mereka kepada kami. Reputasi terjaga sejak awal berdiri.</p>
+      </div>
 
-    function goToSlide(n) {
-      cards[currentSlide].classList.remove('active');
-      dots[currentSlide].classList.remove('active');
-      currentSlide = (n + cards.length) % cards.length;
-      cards[currentSlide].classList.add('active');
-      dots[currentSlide].classList.add('active');
-    }
-    function nextSlide() { goToSlide(currentSlide + 1); }
-    function prevSlide() { goToSlide(currentSlide - 1); }
+      <!-- Feature 3 -->
+      <div class="feature-card p-7" data-aos="fade-up" data-aos-delay="160">
+        <div class="feature-icon-wrap mb-5">
+          <i data-lucide="badge-check" class="w-6 h-6 text-royal"></i>
+        </div>
+        <h3 class="font-sora font-bold text-lg text-navy mb-2">📄 Hasil Berkualitas</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Setiap output digarap dengan standar akademik tinggi, terstruktur, rapi, dan siap dikumpulkan.</p>
+      </div>
 
-    // Auto slide every 5s
-    setInterval(nextSlide, 5000);
+      <!-- Feature 4 -->
+      <div class="feature-card p-7" data-aos="fade-up" data-aos-delay="0">
+        <div class="feature-icon-wrap mb-5">
+          <i data-lucide="lock" class="w-6 h-6 text-royal"></i>
+        </div>
+        <h3 class="font-sora font-bold text-lg text-navy mb-2">🔒 Kerahasiaan Terjamin</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Identitas dan data kamu sepenuhnya aman. Tidak ada informasi yang disebarkan ke pihak manapun.</p>
+      </div>
 
-    // ── FAQ Accordion
-    function toggleFaq(el) {
-      const isOpen = el.classList.contains('open');
-      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-      if (!isOpen) el.classList.add('open');
-    }
+      <!-- Feature 5 -->
+      <div class="feature-card p-7" data-aos="fade-up" data-aos-delay="80">
+        <div class="feature-icon-wrap mb-5">
+          <i data-lucide="refresh-cw" class="w-6 h-6 text-royal"></i>
+        </div>
+        <h3 class="font-sora font-bold text-lg text-navy mb-2">🔄 Revisi Sesuai Kebutuhan</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Tidak puas? Kami siap merevisi sampai hasil sesuai dengan harapan dan kebutuhan kamu.</p>
+      </div>
 
-    // ── Counter Animation
-    function animateCounter(id, target, suffix) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const duration = 2000;
-      const start = performance.now();
-      function step(now) {
-        const elapsed = now - start;
-        const progress = Math.min(elapsed / duration, 1);
-        const ease = 1 - Math.pow(1 - progress, 3);
-        el.textContent = Math.floor(ease * target);
-        if (progress < 1) requestAnimationFrame(step);
-        else el.textContent = target;
-      }
-      requestAnimationFrame(step);
-    }
+      <!-- Feature 6 -->
+      <div class="feature-card p-7" data-aos="fade-up" data-aos-delay="160">
+        <div class="feature-icon-wrap mb-5">
+          <i data-lucide="target" class="w-6 h-6 text-royal"></i>
+        </div>
+        <h3 class="font-sora font-bold text-lg text-navy mb-2">🎯 Tepat Waktu</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Komitmen kami adalah menyelesaikan setiap order sesuai waktu yang disepakati, tanpa alasan keterlambatan.</p>
+      </div>
 
-    // ── Intersection Observer for counters
-    let counted = false;
-    const statsSection = document.getElementById('statistik');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting && !counted) {
-          counted = true;
-          animateCounter('count-1', 100);
-          animateCounter('count-2', 98);
-          animateCounter('count-4', 100);
-        }
-      });
-    }, { threshold: 0.3 });
-    if (statsSection) observer.observe(statsSection);
+    </div>
+  </div>
 
-    // ── Navbar scroll effect
-    window.addEventListener('scroll', () => {
-      const nav = document.querySelector('.navbar');
-      if (window.scrollY > 60) {
-        nav.style.background = 'rgba(7,28,69,0.96)';
-        nav.style.boxShadow = '0 4px 30px rgba(0,0,0,0.3)';
-      } else {
-        nav.style.background = 'rgba(7,28,69,0.85)';
-        nav.style.boxShadow = 'none';
-      }
-    });
+  <!-- Wave -->
+  <div class="wave-divider mt-16 -mx-4 md:-mx-6">
+    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,0 C480,60 960,0 1440,40 L1440,60 L0,60 Z" fill="#ffffff"/>
+    </svg>
+  </div>
+</section>
 
-    // ── Smooth scroll for anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
+<!-- ════════════════════ SERVICES ════════════════════ -->
+<section id="services" class="py-20 px-4 md:px-6 bg-white">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="text-center mb-14" data-aos="fade-up">
+      <div class="badge-pill mx-auto mb-4">Apa yang Kami Kerjakan?</div>
+      <h2 class="font-sora font-extrabold text-3xl md:text-4xl text-navy mb-4">Layanan Lengkap untuk Semua Kebutuhan</h2>
+      <p class="text-gray-500 max-w-lg mx-auto">Mulai dari tulisan akademik hingga desain visual, semuanya kami tangani dengan profesional.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+      <!-- Service 1: Academic & Writing -->
+      <div class="service-card p-8" data-aos="fade-up" data-aos-delay="0">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-navy to-royal flex items-center justify-center shadow-lg">
+            <i data-lucide="file-text" class="w-7 h-7 text-white"></i>
+          </div>
+          <div>
+            <h3 class="font-sora font-bold text-xl text-navy">Academic</h3>
+            <p class="text-xs text-gray-400 font-medium">& Writing</p>
+          </div>
+        </div>
+        <p class="text-sm text-gray-500 mb-6 leading-relaxed">Tugas akademik tertulis yang terstruktur, berstandar tinggi, dan siap dikumpulkan.</p>
+        <div class="space-y-3">
+          <div class="svc-tag">
+            <div class="service-icon-circle w-7 h-7" style="width:28px;height:28px;border-radius:8px;">
+              <i data-lucide="file-text" class="w-3.5 h-3.5 text-white"></i>
+            </div>
+            Makalah / Artikel
+          </div>
+          <div class="svc-tag">
+            <div class="service-icon-circle w-7 h-7" style="width:28px;height:28px;border-radius:8px;">
+              <i data-lucide="clipboard-list" class="w-3.5 h-3.5 text-white"></i>
+            </div>
+            Laporan
+          </div>
+          <div class="svc-tag">
+            <div class="service-icon-circle w-7 h-7" style="width:28px;height:28px;border-radius:8px;">
+              <i data-lucide="pen-line" class="w-3.5 h-3.5 text-white"></i>
+            </div>
+            Parafrase
+          </div>
+          <div class="svc-tag">
+            <div class="service-icon-circle w-7 h-7" style="width:28px;height:28px;border-radius:8px;">
+              <i data-lucide="book-open" class="w-3.5 h-3.5 text-white"></i>
+            </div>
+            Resume Materi
+          </div>
+        </div>
+        <a href="https://wa.me/6285143387013?text=Halo%20ZVRNCE-HUB%20%F0%9F%91%8B%0A%0ASaya%20tertarik%20menggunakan%20layanan%20Academic%20%26%20Writing.%0A%0AMohon%20informasi%20harga%20dan%20estimasi%20pengerjaannya."
+           target="_blank" rel="noopener noreferrer"
+           class="mt-7 flex items-center justify-center gap-2 w-full btn-primary py-3 rounded-xl text-sm font-semibold">
+          <span class="flex items-center gap-2">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            Pesan Sekarang
+          </span>
+        </a>
+      </div>
+
+      <!-- Service 2: Formatting & Research -->
+      <div class="service-card p-8" data-aos="fade-up" data-aos-delay="120">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-navy to-royal flex items-center justify-center shadow-lg">
+            <i data-lucide="search" class="w-7 h-7 text-white"></i>
+          </div>
+          <div>
+            <h3 class="font-sora font-bold text-xl text-navy">Formatting</h3>
+            <p class="text-xs text-gray-400 font-medium">& Research</p>
+          </div>
+        </div>
+        <p class="text-sm text-gray-500 mb-6 leading-relaxed">Referensi valid, format rapi, dan riset jurnal yang mendalam untuk karya tulis ilmiah.</p>
+        <div class="space-y-3">
+          <div class="svc-tag">
+            <div class="service-icon-circle w-7 h-7" style="width:28px;height:28px;border-radius:8px;">
+              <i data-lucide="align-left" class="w-3.5 h-3.5 text-white"></i>
+            </div>
+            Formatting Word
+          </div>
+          <div class="svc-tag">
+            <div class="service-icon-circle w-7 h-7" style="width:28px;height:28px;border-radius:8px;">
+              <i data-lucide="newspaper" class="w-3.5 h-3.5 text-white"></i>
+            </div>
+            Search Jurnal
+          </div>
+          <div class="svc-tag">
+            <div class="service-icon-circle w-7 h-7" style="width:28px;height:28px;border-radius:8px;">
+              <i data-lucide="pen-line" class="w-3.5 h-3.5 text-white"></i>
+            </div>
+            Parafrase Akademik
+          </div>
+          <div class="svc-tag">
+            <div class="service-icon-circle w-7 h-7" style="width:28px;height:28px;border-radius:8px;">
+              <i data-lucide="link-2" class="w-3.5 h-3.5 text-white"></i>
+            </div>
+            Referensi & Sitasi
+          </div>
+        </div>
+        <a href="https://wa.me/6285143387013?text=Halo%20ZVRNCE-HUB%20%F0%9F%91%8B%0A%0ASaya%20tertarik%20menggunakan%20layanan%20Formatting%20%26%20Research.%0A%0AMohon%20informasi%20harga%20dan%20estimasi%20pengerjaannya."
+           target="_blank" rel="noopener noreferrer"
+           class="mt-7 flex items-center justify-center gap-2 w-full btn-primary py-3 rounded-xl text-sm font-semibold">
+          <span class="flex items-center gap-2">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            Pesan Sekarang
+          </span>
+        </a>
+      </div>
+
+      <!-- Service 3: Web & Visual Design -->
+      <div class="service-card p-8" data-aos="fade-up" data-aos-delay="240">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-navy to-royal flex items-center justify-center shadow-lg">
+            <i data-lucide="code-2" class="w-7 h-7 text-white"></i>
+          </div>
+          <div>
+            <h3 class="font-sora font-bold text-xl text-navy">Web &amp; Visual</h3>
+            <p class="text-xs text-gray-400 font-medium">Design</p>
+          </div>
+        </div>
+        <p class="text-sm text-gray-500 mb-6 leading-relaxed">Presentasi memukau, website responsif, dan desain UI/UX yang profesional dan elegan.</p>
+        <div class="space-y-3">
+          <!-- PPT Presentasi -->
+          <div class="svc-tag">
+            <div class="service-icon-circle" style="width:28px;height:28px;border-radius:8px;background:var(--navy);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="3" width="18" height="14" rx="2" fill="white" opacity=".9"/>
+                <path d="M8 21h8M12 17v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            PPT Presentasi
+          </div>
+          <!-- PPT Interactive -->
+          <div class="svc-tag">
+            <div class="service-icon-circle" style="width:28px;height:28px;border-radius:8px;background:var(--navy);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <span style="color:white;font-weight:900;font-size:13px;font-family:'Sora',sans-serif;letter-spacing:-1px;">Fi</span>
+            </div>
+            PPT Interactive
+          </div>
+          <!-- Website -->
+          <div class="svc-tag">
+            <div class="service-icon-circle" style="width:28px;height:28px;border-radius:8px;background:var(--navy);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <span style="color:white;font-size:9px;font-weight:700;font-family:monospace;">&lt;/&gt;</span>
+            </div>
+            Website
+          </div>
+          <!-- UI/UX -->
+          <div class="svc-tag">
+            <div class="service-icon-circle" style="width:28px;height:28px;border-radius:8px;background:var(--navy);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <i data-lucide="monitor" class="w-3.5 h-3.5 text-white"></i>
+            </div>
+            UI/UX Design
+          </div>
+        </div>
+        <a href="https://wa.me/6285143387013?text=Halo%20ZVRNCE-HUB%20%F0%9F%91%8B%0A%0ASaya%20tertarik%20menggunakan%20layanan%20Web%20%26%20Visual%20Design.%0A%0AMohon%20informasi%20harga%20dan%20estimasi%20pengerjaannya."
+           target="_blank" rel="noopener noreferrer"
+           class="mt-7 flex items-center justify-center gap-2 w-full btn-primary py-3 rounded-xl text-sm font-semibold">
+          <span class="flex items-center gap-2">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            Pesan Sekarang
+          </span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Wave -->
+  <div class="wave-divider mt-16 -mx-4 md:-mx-6">
+    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,40 C480,0 960,60 1440,20 L1440,60 L0,60 Z" fill="#f0f6ff"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ════════════════════ STATS ════════════════════ -->
+<section id="stats" class="section-blue py-20 px-4 md:px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="text-center mb-14" data-aos="fade-up">
+      <div class="badge-pill mx-auto mb-4">Angka yang Berbicara</div>
+      <h2 class="font-sora font-extrabold text-3xl md:text-4xl text-navy mb-4">Dipercaya Banyak Mahasiswa</h2>
+      <p class="text-gray-500 max-w-md mx-auto">Ribuan tugas telah selesai kami kerjakan dengan hasil yang memuaskan.</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="stat-card p-8 text-center" data-aos="zoom-in" data-aos-delay="0">
+        <p class="font-sora font-extrabold text-4xl md:text-5xl text-white mb-1">
+          <span class="counter" data-target="100">0</span>+
+        </p>
+        <p class="text-cyan text-sm font-semibold tracking-wide">Proyek Selesai</p>
+      </div>
+      <div class="stat-card p-8 text-center" data-aos="zoom-in" data-aos-delay="80">
+        <p class="font-sora font-extrabold text-4xl md:text-5xl text-white mb-1">
+          <span class="counter" data-target="98">0</span>%
+        </p>
+        <p class="text-cyan text-sm font-semibold tracking-wide">Kepuasan Klien</p>
+      </div>
+      <div class="stat-card p-8 text-center" data-aos="zoom-in" data-aos-delay="160">
+        <p class="font-sora font-extrabold text-4xl md:text-5xl text-white mb-1">24/7</p>
+        <p class="text-cyan text-sm font-semibold tracking-wide">Fast Response</p>
+      </div>
+      <div class="stat-card p-8 text-center" data-aos="zoom-in" data-aos-delay="240">
+        <p class="font-sora font-extrabold text-4xl md:text-5xl text-white mb-1">
+          <span class="counter" data-target="100">0</span>%
+        </p>
+        <p class="text-cyan text-sm font-semibold tracking-wide">Data Aman</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wave -->
+  <div class="wave-divider mt-16 -mx-4 md:-mx-6">
+    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,20 C360,60 1080,0 1440,40 L1440,60 L0,60 Z" fill="#ffffff"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ════════════════════ TESTIMONIALS ════════════════════ -->
+<section id="testimonials" class="py-20 px-4 md:px-6 bg-white">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="text-center mb-14" data-aos="fade-up">
+      <div class="badge-pill mx-auto mb-4">Kata Mereka</div>
+      <h2 class="font-sora font-extrabold text-3xl md:text-4xl text-navy mb-4">Testimoni Klien Kami</h2>
+      <p class="text-gray-500 max-w-md mx-auto">Bukan sekadar janji — mahasiswa nyata yang puas berbicara tentang pengalaman mereka.</p>
+    </div>
+
+    <!-- Slider -->
+    <div class="relative overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+      <div id="slider-track" class="flex transition-transform duration-500 ease-in-out gap-6">
+
+        <!-- Testimonial 1 -->
+        <div class="testimonial-card p-8 flex-shrink-0 w-full md:w-[calc(33.333%-16px)]">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="text-yellow-400 text-lg">★★★★★</span>
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed mb-6">"Makalah saya selesai dalam waktu kurang dari satu hari, dan hasilnya sangat memuaskan! Struktur penulisan rapi, referensi valid semua. Dosen pun memuji hasilnya. Pasti balik lagi!"</p>
+          <div class="flex items-center gap-3">
+            <div class="avatar-ring">A</div>
+            <div>
+              <p class="font-sora font-semibold text-navy text-sm">Amelia Putri</p>
+              <p class="text-xs text-gray-400">Universitas Brawijaya</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="testimonial-card p-8 flex-shrink-0 w-full md:w-[calc(33.333%-16px)]">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="text-yellow-400 text-lg">★★★★★</span>
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed mb-6">"Saya pesan PPT interactive untuk sidang TA, hasilnya luar biasa! Animasinya smooth, desainnya profesional banget. Dosen penguji sampai nanya software apa yang dipakai. Recommended 100%!"</p>
+          <div class="flex items-center gap-3">
+            <div class="avatar-ring" style="background:linear-gradient(135deg,#1F6FEB,#35D6FF);">R</div>
+            <div>
+              <p class="font-sora font-semibold text-navy text-sm">Rizky Maulana</p>
+              <p class="text-xs text-gray-400">Universitas Airlangga</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="testimonial-card p-8 flex-shrink-0 w-full md:w-[calc(33.333%-16px)]">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="text-yellow-400 text-lg">★★★★★</span>
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed mb-6">"Sudah 3 kali pakai ZVRNCE-HUB dan tidak pernah kecewa. Harga terjangkau, kualitas premium, dan yang paling penting data saya dijaga kerahasiaannya. Pelayanannya ramah dan cepat balas!"</p>
+          <div class="flex items-center gap-3">
+            <div class="avatar-ring" style="background:linear-gradient(135deg,#35D6FF,#0B2E6D);">N</div>
+            <div>
+              <p class="font-sora font-semibold text-navy text-sm">Nadya Sari</p>
+              <p class="text-xs text-gray-400">Universitas Diponegoro</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 4 -->
+        <div class="testimonial-card p-8 flex-shrink-0 w-full md:w-[calc(33.333%-16px)]">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="text-yellow-400 text-lg">★★★★★</span>
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed mb-6">"Baru pertama coba order laporan PKL, dan ternyata hasilnya melebihi ekspektasi saya. Formatnya sesuai panduan kampus, isinya lengkap dan nggak asal-asalan. Terima kasih ZVRNCE-HUB!"</p>
+          <div class="flex items-center gap-3">
+            <div class="avatar-ring" style="background:linear-gradient(135deg,#163d8a,#35D6FF);">F</div>
+            <div>
+              <p class="font-sora font-semibold text-navy text-sm">Farhan Hidayat</p>
+              <p class="text-xs text-gray-400">Universitas Negeri Surabaya</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 5 -->
+        <div class="testimonial-card p-8 flex-shrink-0 w-full md:w-[calc(33.333%-16px)]">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="text-yellow-400 text-lg">★★★★★</span>
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed mb-6">"Saya minta dibuatkan website untuk tugas akhir mata kuliah, hasilnya keren banget dan responsif di semua device. Dikerjakan cepat, bahkan ada fitur tambahan yang saya tidak minta. Nilai A!"</p>
+          <div class="flex items-center gap-3">
+            <div class="avatar-ring" style="background:linear-gradient(135deg,#1F6FEB,#0B2E6D);">D</div>
+            <div>
+              <p class="font-sora font-semibold text-navy text-sm">Dewi Rahmawati</p>
+              <p class="text-xs text-gray-400">Universitas Gadjah Mada</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Dots -->
+      <div class="flex justify-center gap-2 mt-8" id="slider-dots"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════ FAQ ════════════════════ -->
+<section id="faq" class="section-blue py-20 px-4 md:px-6">
+  <div class="max-w-3xl mx-auto">
+
+    <div class="text-center mb-14" data-aos="fade-up">
+      <div class="badge-pill mx-auto mb-4">Ada Pertanyaan?</div>
+      <h2 class="font-sora font-extrabold text-3xl md:text-4xl text-navy mb-4">Pertanyaan yang Sering Diajukan</h2>
+      <p class="text-gray-500">Jawaban untuk kekhawatiran umum tentang layanan kami.</p>
+    </div>
+
+    <div class="space-y-4" data-aos="fade-up" data-aos-delay="100">
+
+      <div class="faq-item">
+        <button class="faq-btn w-full flex items-center justify-between px-6 py-5 text-left">
+          <span class="font-sora font-semibold text-navy text-sm md:text-base">Apakah tugas dijamin aman dan terjaga kerahasiaannya?</span>
+          <i data-lucide="plus" class="faq-icon w-5 h-5 text-royal flex-shrink-0 ml-3"></i>
+        </button>
+        <div class="faq-answer px-6">
+          <p class="text-gray-500 text-sm leading-relaxed pb-5">Ya, 100% terjamin. Kami menjaga seluruh data klien dengan ketat. Tidak ada informasi identitas maupun isi tugas yang akan disebarkan atau dipublikasikan kepada siapapun. Privasi kamu adalah prioritas utama kami.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn w-full flex items-center justify-between px-6 py-5 text-left">
+          <span class="font-sora font-semibold text-navy text-sm md:text-base">Apakah bisa melakukan revisi setelah tugas dikirim?</span>
+          <i data-lucide="plus" class="faq-icon w-5 h-5 text-royal flex-shrink-0 ml-3"></i>
+        </button>
+        <div class="faq-answer px-6">
+          <p class="text-gray-500 text-sm leading-relaxed pb-5">Tentu bisa! Kami menyediakan layanan revisi sesuai kebutuhan dan arahan yang kamu berikan. Selama masih dalam lingkup perjanjian awal, revisi tidak dikenakan biaya tambahan.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn w-full flex items-center justify-between px-6 py-5 text-left">
+          <span class="font-sora font-semibold text-navy text-sm md:text-base">Berapa lama waktu pengerjaan rata-rata?</span>
+          <i data-lucide="plus" class="faq-icon w-5 h-5 text-royal flex-shrink-0 ml-3"></i>
+        </button>
+        <div class="faq-answer px-6">
+          <p class="text-gray-500 text-sm leading-relaxed pb-5">Waktu pengerjaan bergantung pada jenis dan tingkat kesulitan tugas. Untuk makalah ringan bisa selesai dalam 1–6 jam. Laporan atau PPT biasanya 1–2 hari. Website dan UI/UX berkisar 3–7 hari. Kamu bisa sampaikan deadline saat order dan kami akan menyesuaikan.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn w-full flex items-center justify-between px-6 py-5 text-left">
+          <span class="font-sora font-semibold text-navy text-sm md:text-base">Apakah menerima jasa website dan UI/UX design?</span>
+          <i data-lucide="plus" class="faq-icon w-5 h-5 text-royal flex-shrink-0 ml-3"></i>
+        </button>
+        <div class="faq-answer px-6">
+          <p class="text-gray-500 text-sm leading-relaxed pb-5">Ya, kami menerima jasa pembuatan website (HTML, CSS, JS, berbasis framework) dan desain UI/UX (mockup, wireframe, prototype menggunakan Figma). Hasilnya profesional dan siap dipresentasikan atau diimplementasikan.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn w-full flex items-center justify-between px-6 py-5 text-left">
+          <span class="font-sora font-semibold text-navy text-sm md:text-base">Apakah menerima tugas dengan deadline mendadak?</span>
+          <i data-lucide="plus" class="faq-icon w-5 h-5 text-royal flex-shrink-0 ml-3"></i>
+        </button>
+        <div class="faq-answer px-6">
+          <p class="text-gray-500 text-sm leading-relaxed pb-5">Ya! Kami memahami situasi darurat akademik. Kami menerima tugas dengan deadline mendesak, bahkan dalam hitungan jam. Langsung hubungi kami via WhatsApp untuk konfirmasi ketersediaan dan estimasi harga tugas mendadak.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Wave -->
+  <div class="wave-divider mt-16 -mx-4 md:-mx-6">
+    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,0 C720,60 1080,0 1440,40 L1440,60 L0,60 Z" fill="#0B2E6D"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ════════════════════ CTA ════════════════════ -->
+<section class="cta-section py-24 px-4 md:px-6">
+  <div class="max-w-3xl mx-auto text-center relative z-10">
+
+    <div data-aos="fade-up">
+      <div class="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full border border-cyan/30 bg-cyan/10">
+        <span class="w-2 h-2 rounded-full bg-cyan animate-pulse"></span>
+        <span class="text-cyan text-xs font-semibold tracking-wide">Siap Membantu Sekarang</span>
+      </div>
+      <h2 class="font-sora font-extrabold text-3xl md:text-5xl text-white mb-5 leading-tight">
+        Tugas Lain? Hubungi<br/>
+        <span style="color:var(--cyan);">Kami Sekarang</span>
+      </h2>
+      <p class="text-blue-200 mb-10 max-w-lg mx-auto leading-relaxed">
+        Kirim kebutuhanmu melalui WhatsApp dan dapatkan respon cepat dari tim ZVRNCE-HUB.
+      </p>
+      <a href="https://wa.me/6285143387013?text=Halo%20ZVRNCE-HUB%20%F0%9F%91%8B%0A%0ASaya%20tertarik%20menggunakan%20layanan%20berikut:%0A%0A%E2%96%A1%20Makalah%20/%20Artikel%0A%E2%96%A1%20Laporan%0A%E2%96%A1%20PPT%20Presentasi%0A%E2%96%A1%20PPT%20Interactive%0A%E2%96%A1%20Website%0A%E2%96%A1%20UI/UX%20Design%0A%E2%96%A1%20Lainnya%0A%0AMohon%20informasi%20harga%20dan%20estimasi%20pengerjaannya."
+         target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-3 px-9 py-4 rounded-2xl font-semibold text-base transition-all duration-300 shadow-2xl"
+         style="background:#25D366;color:#fff;box-shadow:0 8px 32px rgba(37,211,102,.4);"
+         onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 16px 40px rgba(37,211,102,.5)'"
+         onmouseout="this.style.transform='';this.style.boxShadow='0 8px 32px rgba(37,211,102,.4)'">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Chat WhatsApp Sekarang
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="bg-navy py-14 px-4 md:px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
+
+      <!-- Brand -->
+      <div class="md:col-span-1">
+        <a href="#" class="logo-text text-xl text-white flex items-center gap-2 mb-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-royal to-cyan flex items-center justify-center">
+            <span class="text-white text-sm font-black" style="font-family:'Sora',sans-serif;">Z</span>
+          </div>
+          ZVRNCE<span>-HUB</span>
+        </a>
+        <p class="text-blue-200 text-sm leading-relaxed mb-4">Solusi Tugas, Hasil Berkualitas. Aman, Cepat, dan Terpercaya.</p>
+        <div class="flex items-center gap-2 text-sm text-blue-200">
+          <i data-lucide="phone" class="w-4 h-4 text-cyan"></i>
+          +62 851-4338-7013
+        </div>
+      </div>
+
+      <!-- Academic & Writing -->
+      <div>
+        <h4 class="font-sora font-bold text-white text-sm mb-4">Academic &amp; Writing</h4>
+        <ul class="space-y-2.5 text-blue-200 text-sm">
+          <li><a href="#" class="hover:text-cyan transition-colors">Makalah / Artikel</a></li>
+          <li><a href="#" class="hover:text-cyan transition-colors">Laporan</a></li>
+          <li><a href="#" class="hover:text-cyan transition-colors">Parafrase</a></li>
+          <li><a href="#" class="hover:text-cyan transition-colors">Resume Materi</a></li>
+        </ul>
+      </div>
+
+      <!-- Formatting & Research -->
+      <div>
+        <h4 class="font-sora font-bold text-white text-sm mb-4">Formatting &amp; Research</h4>
+        <ul class="space-y-2.5 text-blue-200 text-sm">
+          <li><a href="#" class="hover:text-cyan transition-colors">Formatting Word</a></li>
+          <li><a href="#" class="hover:text-cyan transition-colors">Search Jurnal</a></li>
+          <li><a href="#" class="hover:text-cyan transition-colors">Parafrase Akademik</a></li>
+          <li><a href="#" class="hover:text-cyan transition-colors">Referensi &amp; Sitasi</a></li>
+        </ul>
+      </div>
+
+      <!-- Web & Visual Design -->
+      <div>
+        <h4 class="font-sora font-bold text-white text-sm mb-4">Web &amp; Visual Design</h4>
+        <ul class="space-y-2.5 text-blue-200 text-sm">
+          <li><a href="#" class="hover:text-cyan transition-colors">PPT Presentasi</a></li>
+          <li><a href="#" class="hover:text-cyan transition-colors">PPT Interactive</a></li>
+          <li><a href="#" class="hover:text-cyan transition-colors">Website</a></li>
+          <li><a href="#" class="hover:text-cyan transition-colors">UI/UX Design</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-blue-300 text-sm">© 2026 ZVRNCE-HUB. All Rights Reserved.</p>
+      <div class="flex items-center gap-2 text-blue-300 text-xs">
+        <i data-lucide="heart" class="w-3.5 h-3.5 text-cyan fill-cyan"></i>
+        Dibuat dengan dedikasi untuk mahasiswa Indonesia
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════════════ FLOATING WHATSAPP ════════════════════ -->
+<a id="wa-float"
+   href="https://wa.me/6285143387013?text=Halo%20ZVRNCE-HUB%20%F0%9F%91%8B%0A%0ASaya%20tertarik%20menggunakan%20layanan%20berikut:%0A%0A%E2%96%A1%20Makalah%20/%20Artikel%0A%E2%96%A1%20Laporan%0A%E2%96%A1%20PPT%20Presentasi%0A%E2%96%A1%20PPT%20Interactive%0A%E2%96%A1%20Website%0A%E2%96%A1%20UI/UX%20Design%0A%E2%96%A1%20Lainnya%0A%0AMohon%20informasi%20harga%20dan%20estimasi%20pengerjaannya."
+   target="_blank" rel="noopener noreferrer"
+   aria-label="Chat WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- ════════════════════ BACK TO TOP ════════════════════ -->
+<button id="back-top" aria-label="Kembali ke atas">
+  <i data-lucide="chevron-up" class="w-5 h-5 text-white"></i>
+</button>
+
+<!-- ════════════════════ SCRIPTS ════════════════════ -->
+<script>
+  // Init Lucide icons
+  lucide.createIcons();
+
+  // Init AOS
+  AOS.init({ duration: 700, once: true, offset: 60 });
+
+  // ── Scroll Progress ──────────────────────────────
+  window.addEventListener('scroll', () => {
+    const scrollTop  = window.scrollY;
+    const docHeight  = document.body.scrollHeight - window.innerHeight;
+    const pct        = (scrollTop / docHeight) * 100;
+    document.getElementById('scroll-progress').style.width = pct + '%';
+
+    // Navbar
+    const nav = document.getElementById('navbar');
+    scrollTop > 30 ? nav.classList.add('scrolled') : nav.classList.remove('scrolled');
+
+    // Back to top
+    const bt = document.getElementById('back-top');
+    scrollTop > 400 ? bt.classList.add('visible') : bt.classList.remove('visible');
+  });
+
+  // ── Back to Top ───────────────────────────────────
+  document.getElementById('back-top').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // ── Mobile Menu ───────────────────────────────────
+  const burger     = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  burger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  document.querySelectorAll('.mobile-link').forEach(l =>
+    l.addEventListener('click', () => mobileMenu.classList.remove('open'))
+  );
+
+  // ── Smooth scroll for nav links ───────────────────
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id === '#') return;
+      const el = document.querySelector(id);
+      if (el) {
         e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
     });
-  </script>
+  });
+
+  // ── Counter Animation ─────────────────────────────
+  function animateCounter(el) {
+    const target   = parseInt(el.dataset.target);
+    const duration = 1800;
+    const start    = performance.now();
+    const tick = (now) => {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target);
+      if (progress < 1) requestAnimationFrame(tick);
+      else el.textContent = target;
+    };
+    requestAnimationFrame(tick);
+  }
+
+  const counterObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.4 });
+
+  document.querySelectorAll('.counter').forEach(c => counterObserver.observe(c));
+
+  // ── FAQ Accordion ─────────────────────────────────
+  document.querySelectorAll('.faq-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const answer = btn.nextElementSibling;
+      const icon   = btn.querySelector('.faq-icon');
+      const isOpen = answer.classList.contains('open');
+
+      // Close all
+      document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+      document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('rotated'));
+
+      if (!isOpen) {
+        answer.classList.add('open');
+        icon.classList.add('rotated');
+      }
+    });
+  });
+
+  // ── Testimonial Slider ────────────────────────────
+  (function() {
+    const cards = document.querySelectorAll('#slider-track > div');
+    const track = document.getElementById('slider-track');
+    const dotsEl = document.getElementById('slider-dots');
+
+    function getVisible() {
+      return window.innerWidth >= 768 ? 3 : 1;
+    }
+
+    function totalSlides() {
+      return Math.ceil(cards.length / getVisible());
+    }
+
+    let current = 0;
+    let autoplay;
+
+    function buildDots() {
+      dotsEl.innerHTML = '';
+      for (let i = 0; i < totalSlides(); i++) {
+        const d = document.createElement('button');
+        d.className = 'w-2.5 h-2.5 rounded-full transition-all duration-300';
+        d.style.background = i === current ? 'var(--royal)' : 'rgba(31,111,235,.2)';
+        d.addEventListener('click', () => goTo(i));
+        dotsEl.appendChild(d);
+      }
+    }
+
+    function goTo(idx) {
+      current = (idx + totalSlides()) % totalSlides();
+      const visible = getVisible();
+      const cardW   = track.parentElement.offsetWidth;
+
+      if (visible === 1) {
+        track.style.transform = `translateX(-${current * cardW}px)`;
+        cards.forEach((c, i) => {
+          c.style.minWidth = cardW + 'px';
+          c.style.maxWidth = cardW + 'px';
+        });
+      } else {
+        const gap = 24;
+        const w   = (cardW - gap * (visible - 1)) / visible;
+        cards.forEach(c => {
+          c.style.minWidth = w + 'px';
+          c.style.maxWidth = w + 'px';
+        });
+        track.style.transform = `translateX(-${current * (w + gap) * visible}px)`;
+      }
+
+      document.querySelectorAll('#slider-dots button').forEach((d, i) => {
+        d.style.background = i === current ? 'var(--royal)' : 'rgba(31,111,235,.2)';
+        d.style.transform  = i === current ? 'scale(1.3)' : 'scale(1)';
+      });
+    }
+
+    function startAuto() {
+      autoplay = setInterval(() => goTo(current + 1), 4000);
+    }
+
+    function init() {
+      buildDots();
+      goTo(0);
+    }
+
+    window.addEventListener('resize', () => { buildDots(); goTo(current); });
+    init();
+    startAuto();
+
+    // Pause on hover
+    track.addEventListener('mouseenter', () => clearInterval(autoplay));
+    track.addEventListener('mouseleave', startAuto);
+  })();
+</script>
 
 </body>
 </html>
